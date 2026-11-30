@@ -1,0 +1,54 @@
+name: PTCG 卡表自动同步
+
+on:
+  schedule:
+    - cron: "0 3 * * *"          # 每天 UTC 03:00 = JST 12:00（GitHub Actions 用 UTC）
+  workflow_dispatch:             # 允许在网页上手动点一下就跑
+    inputs:
+      mode:
+        description: "incremental / full"
+        default: "incremental"
+        type: choice
+        options: [incremental, full]
+
+permissions:
+  contents: write               # 需要把 data/ 提交回仓库
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install requests PyYAML
+
+      - name: 抓取并写出 JSON
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "full" ]; then
+            python3 scraper.py sync --full
+          else
+            python3 scraper.py sync --detail
+          fi
+        env:
+          TZ: Asia/Tokyo
+
+      - name: 产物自检
+        run: python3 scraper.py verify --sample 5
+
+      - name: 提交 data/ 回仓库
+        run: |
+          git config user.name  "ptcg-bot"
+          git config user.email "bot@example.com"
+          git add -A data sample_data
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+          else
+            git commit -m "data: 自动同步 $(date -u +%F\ %H:%M)Z"
+            git pull --rebase origin ${{ github.ref_name }} || true
+            git push origin HEAD:${{ github.ref_name }}
+          fi
