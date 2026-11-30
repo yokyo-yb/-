@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTCG 日版系列图鉴 2010-2026｜可更新查询</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#12294a; --gold:#e8b64c; --red:#d8322f;
+  --bg:#071627; --panel:#0f2540; --panel2:#153155; --line:#1f4067;
+  --text:#eaf1f8; --sub:#9db3cc; --dim:#6f88a6; --green:#58c6a8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Sans CJK SC","Source Han Sans","Microsoft YaHei","PingFang SC",sans-serif;
+  line-height:1.6;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 80px}
+header{border-bottom:2px solid var(--gold);padding-bottom:18px;margin-bottom:20px}
+h1{margin:0 0 6px;font-size:27px;letter-spacing:.5px}
+h1 span{color:var(--gold)}
+.lead{color:var(--sub);font-size:14px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:104px}
+.stat b{display:block;font-size:22px;color:var(--gold);line-height:1.2}
+.stat i{font-style:normal;color:var(--dim);font-size:12px}
+.notice{background:rgba(232,182,76,.08);border-left:3px solid var(--gold);
+  padding:11px 14px;border-radius:0 8px 8px 0;font-size:13px;color:#dfe8f2;margin-bottom:18px}
+.notice b{color:var(--gold)}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:860px){.controls{grid-template-columns:1fr 1fr}}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:10px 12px;border-radius:8px;font-size:14px;font-family:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--sub);
+  padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-family:inherit}
+.btn:hover{border-color:var(--gold);color:var(--text)}
+.btn.on{background:var(--gold);border-color:var(--gold);color:#10233c;font-weight:700}
+.btn.upd{background:linear-gradient(135deg,#1c6b52,#2f9e78);border-color:#2f9e78;color:#eafff6;font-weight:700}
+.btn.upd:hover{filter:brightness(1.12)}
+.btn.danger{border-color:rgba(216,50,47,.5);color:#ff9b98}
+.count{margin-left:auto;color:var(--dim);font-size:13px}
+.count b{color:var(--gold)}
+.erahead{margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+.erahead h2{margin:0;font-size:19px;color:var(--gold)}
+.erahead .line{flex:1;height:1px;background:var(--line)}
+.erahead em{font-style:normal;color:var(--dim);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--dim);
+  border-radius:10px;padding:14px 15px;cursor:pointer;transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold);border-left-color:var(--gold)}
+.card.un{border-left-color:var(--red);opacity:.92}
+.chead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--gold);
+  background:rgba(232,182,76,.12);padding:2px 8px;border-radius:5px;white-space:nowrap}
+.nm{font-size:16px;font-weight:700;margin:8px 0 2px}
+.ja{font-size:12px;color:var(--dim);margin-bottom:8px}
+.date{font-size:12px;color:var(--sub)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.b{font-size:11px;padding:2px 7px;border-radius:4px;background:var(--panel2);color:var(--sub);border:1px solid var(--line)}
+.b.t{background:rgba(216,50,47,.15);border-color:rgba(216,50,47,.4);color:#ffb3b1}
+.b.v{background:rgba(80,200,120,.12);border-color:rgba(80,200,120,.35);color:#93e6b4}
+.b.p{background:rgba(232,182,76,.12);border-color:rgba(232,182,76,.35);color:var(--gold)}
+.b.new{background:rgba(47,158,120,.18);border-color:rgba(47,158,120,.5);color:#9fe9cb}
+.detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px}
+.card.open .detail,.tlrow.open .detail{display:block}
+.dt{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.4px;margin:9px 0 3px}
+.mech{color:#d5e2ef}
+.cards{display:flex;flex-wrap:wrap;gap:5px}
+.cchip{background:rgba(255,255,255,.06);border:1px solid var(--line);
+  padding:2px 8px;border-radius:12px;font-size:12px}
+.note{color:var(--dim);font-size:12px;margin-top:9px;padding-left:9px;border-left:2px solid var(--line)}
+.cov{color:#cfe0f0}
+.tl{position:relative;padding-left:22px;border-left:2px solid var(--line)}
+.tlrow{position:relative;margin-bottom:11px;background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:11px 14px;cursor:pointer}
+.tlrow:before{content:"";position:absolute;left:-30px;top:16px;width:11px;height:11px;
+  border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.tlrow.un:before{background:var(--red)}
+.tltop{display:flex;flex-wrap:wrap;gap:9px;align-items:baseline}
+.tltop b{font-size:15px}
+.tltop .d{font-family:ui-monospace,monospace;font-size:12px;color:var(--gold)}
+.tltop .c{font-size:12px;color:var(--dim)}
+.tlmech{font-size:12.5px;color:#c7d7e6;margin-top:5px}
+.tl .detail{font-size:13px}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:900px}
+th{background:var(--panel2);color:var(--gold);text-align:left;padding:10px 12px;
+  position:sticky;top:0;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid rgba(31,64,103,.6);vertical-align:top}
+tr:hover td{background:rgba(232,182,76,.05)}
+td.code{font-family:ui-monospace,monospace;color:var(--gold);white-space:nowrap}
+td.dt{font-family:ui-monospace,monospace;color:var(--sub);white-space:nowrap}
+td.nmcn{font-weight:600;min-width:190px}
+td.cardc{color:#c3d5e6;font-size:12px;min-width:210px}
+.vmark{color:#7fd6a0}.umark{color:#ff9b98}
+.empty{text-align:center;color:var(--dim);padding:44px 0}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+footer a{color:var(--sub)}
+/* ===== 更新面板 ===== */
+.overlay{position:fixed;inset:0;background:rgba(2,8,16,.72);backdrop-filter:blur(3px);
+  display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+.overlay.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  max-width:720px;width:100%;padding:22px 22px 18px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.modal h3{margin:0 0 4px;font-size:19px;color:var(--gold)}
+.modal .sub{color:var(--sub);font-size:13px;margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{flex:1;min-width:120px;text-align:center;padding:9px;border:1px solid var(--line);
+  border-radius:8px;cursor:pointer;font-size:13px;color:var(--sub);background:var(--panel2)}
+.tab.on{background:var(--gold);color:#10233c;border-color:var(--gold);font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.frow.one{grid-template-columns:1fr}
+.fld label{display:block;font-size:12px;color:var(--dim);margin-bottom:3px}
+.fld input,.fld select{padding:8px 10px;font-size:13px}
+textarea{min-height:130px;font-family:ui-monospace,monospace;resize:vertical}
+.mactions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.mactions .btn{border-radius:8px}
+.mtip{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+.msg{font-size:13px;margin-top:10px;padding:8px 12px;border-radius:8px;display:none}
+.msg.ok{display:block;background:rgba(47,158,120,.14);border:1px solid rgba(47,158,120,.4);color:#9fe9cb}
+.msg.err{display:block;background:rgba(216,50,47,.14);border:1px solid rgba(216,50,47,.4);color:#ffb3b1}
+.mclose{position:absolute}
+.closex{float:right;cursor:pointer;color:var(--dim);font-size:22px;line-height:1;margin-top:-6px}
+.closex:hover{color:var(--red)}
+
+/* ===== v3 新增：后端同步状态条 / 全卡表网格 / 卡图灯箱 ===== */
+.btn.sync{background:linear-gradient(135deg,#1a4f86,#2f8fd6);border-color:#2f8fd6;color:#eaf5ff;font-weight:700}
+.btn.sync:hover{filter:brightness(1.12)}
+.syncst{font-size:12px;color:var(--sub);white-space:nowrap}
+.syncst b{color:#93e6b4}
+.cbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:11px}
+.cbtn{border-radius:7px;padding:6px 11px;font-size:12px}
+.cnote{font-size:11.5px;color:var(--dim)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:10px;margin-top:12px;
+  max-height:560px;overflow:auto;padding:4px;background:rgba(0,0,0,.14);border-radius:9px}
+.cgrid.hide{display:none}
+.cfig{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:zoom-in;transition:.14s}
+.cfig:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cfig img{width:100%;height:auto;display:block;border-radius:5px;background:#f7f7f7;min-height:96px;object-fit:contain}
+.cfig .cn{font-size:11px;margin-top:5px;line-height:1.35;color:var(--text);word-break:break-all}
+.cfig .cm{font-size:10px;color:var(--dim);display:flex;justify-content:space-between;gap:4px;margin-top:2px}
+.noimg{display:flex;align-items:center;justify-content:center;min-height:96px;border-radius:5px;
+  background:repeating-linear-gradient(45deg,#153155,#153155 8px,#0f2540 8px,#0f2540 16px);color:var(--dim);font-size:11px}
+#lb{position:fixed;inset:0;background:rgba(2,8,16,.9);display:none;align-items:center;justify-content:center;z-index:99;padding:18px}
+#lb.show{display:flex}
+#lb .box{background:var(--panel);border:1px solid var(--gold);border-radius:14px;max-width:940px;width:100%;
+  max-height:92vh;overflow:auto;display:grid;grid-template-columns:330px 1fr;gap:16px;padding:16px}
+#lb img.big{width:100%;border-radius:9px;background:#fff}
+#lb h4{margin:0 0 6px;color:var(--gold);font-size:17px}
+#lb .kv{font-size:13px;color:var(--sub);line-height:1.75}
+#lb .kv b{color:var(--text)}
+#lb .atk{margin-top:9px;padding:9px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+#lb .atk i{color:var(--gold);font-style:normal;font-weight:700}
+#lb .vrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#lb .vrow img{width:66px;height:auto;border-radius:4px;background:#fff;cursor:zoom-in}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--gold);color:var(--text);
+  border-radius:10px;padding:11px 15px;font-size:13px;max-width:340px;box-shadow:0 8px 26px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(12px);transition:.25s;z-index:120;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+.b.rmt{background:rgba(47,143,214,.16);border-color:rgba(47,143,214,.5);color:#a8d8ff}
+.b.tot{background:rgba(232,182,76,.14);border-color:rgba(232,182,76,.4);color:var(--gold)}
+.fld3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
+.chk{display:flex;align-items:center;gap:5px}
+.chk input{width:auto}
+.hint{font-size:12px;color:var(--dim);line-height:1.7;background:var(--panel2);border:1px dashed var(--line);
+  border-radius:8px;padding:9px 11px;margin-top:9px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>PTCG 日版系列图鉴 <span>2010 - 2026</span></h1>
+  <p class="lead">宝可梦集换式卡牌游戏（日文版）历代弹数 / 发售日 / 机制变更 / 招牌卡表 一站式查询 · 支持新卡发行后在线追加更新</p>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="notice">
+  <b>数据精度说明</b>：标 <span class="b v">已核实</span> 的条目，其弹名与发售日来自神奇宝贝百科 PTCG 版本表、宝可梦卡牌日文官网（pokemon-card.com）产品页；
+  仅标注年份或写「约」的条目为世代内相对顺序确定、精确日期本次未取到可靠资料；标 <span class="b t">待核实</span> 的条目建议直接查官方产品页。
+  「代表卡」为该弹招牌/封面级卡种摘录，<b>不是全卡表</b>；收录总张数与逐张卡表需按代号到官方卡表页查询。<br>
+  <b>如何更新</b>：点击右上角 <span class="b new">＋ 更新数据</span> 按钮，可在「新卡发行后」手动填写一条、粘贴官方整理的 JSON，或从可信数据源 URL 拉取最新表；新增条目会自动去重（按代号）并保存在浏览器本地（localStorage），下次打开仍在。可随时「导出当前数据」备份或分享。
+</div>
+
+<div class="controls">
+  <input type="text" id="q" placeholder="搜索：弹名 / 代号（SV7、M1L、M5、30th）/ 机制（BWR、VSTAR、太晶化、TAG TEAM、MEGA）/ 卡名（比克提尼、沙奈朵、达克莱伊）">
+  <select id="era"><option value="all">全部世代</option></select>
+  <select id="year"><option value="all">全部年份</option></select>
+  <select id="type"><option value="all">全部商品类型</option></select>
+</div>
+
+<div class="toolbar">
+  <button class="btn on" data-v="card">卡片视图</button>
+  <button class="btn" data-v="timeline">时间轴</button>
+  <button class="btn" data-v="table">表格视图</button>
+  <button class="btn" id="openAll">全部展开</button>
+  <button class="btn" id="onlyVerified">只看已核实日期</button>
+  <button class="btn sync" id="syncBtn">⟳ 同步后端</button>
+  <span class="syncst" id="syncState">未配置后端地址</span>
+  <button class="btn upd" id="openUpdate">＋ 手动补录</button>
+  <span class="count" id="count"></span>
+</div>
+
+<div id="main"></div>
+
+<footer>
+  数据来源：神奇宝贝百科（wiki.52poke.com）BW／XY／太阳·月亮／剑&盾／朱·紫 系列版本表、宝可梦卡牌日文官网（pokemon-card.com）产品页与新闻、Bulbapedia（MEGA 世代代号）、公开日版发售日程整理。<br>
+  内置数据截至 2026-11-30，并已按远端官方卡表校正 MEGA 世代代号（M2/M2a/M4/M5/M6/M6a/MC）与收录数；含 2026 年 MEGA 世代（M3 ムニキスゼロ / M5 アビスアイ / ストームエメラルダ / 30th CELEBRATION / ハドウシーカー 等）及 ex★ 新世代预告。带 <b>?</b> 的代号为待官方确认项（如 M7? 波動探求者尚未入卡表库）。本地通过「更新数据」追加的条目会标注 <span class="b new">本地新增</span>。<br>
+  图鉴制作时间：2026-11-30
+</footer>
+</div>
+
+<!-- ===== 更新面板 ===== -->
+<div id="lb"></div>
+<div id="toast"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <span class="closex" id="closeUpdate">×</span>
+    <h3>更新数据</h3>
+    <p class="sub">新卡发行后，在此把最新弹/包加进图鉴。所有更新去重后保存在浏览器本地，不影响内置数据。</p>
+    <div class="tabs">
+      <div class="tab on" data-tab="backend">后端自动同步</div>
+      <div class="tab" data-tab="form">手动新增一条</div>
+      <div class="tab" data-tab="json">批量导入 JSON</div>
+      <div class="tab" data-tab="url">从 URL 拉取</div>
+    </div>
+
+    <div class="pane on" id="pane-backend">
+      <p class="sub" style="margin:0 0 10px">填一次你自己托管的 JSON 地址（后端 scraper.py 的产物目录），此后新卡发行时页面会按下面的间隔自动拉取，无需手工录入。</p>
+      <div class="fld"><label>后端数据地址 DATA_BASE_URL *</label>
+        <input id="b_url" placeholder="https://raw.githubusercontent.com/你的账号/ptcg-data/main/data　或　https://你的域名/data"></div>
+      <div class="fld3" style="margin-top:10px">
+        <span>自动检查间隔</span>
+        <select id="b_ttl"><option value="1">每次打开页面</option><option value="6">6 小时</option><option value="24" selected>24 小时</option><option value="168">7 天</option></select>
+        <label class="chk"><input type="checkbox" id="b_img">优先使用后端镜像的卡图</label>
+        <label class="chk"><input type="checkbox" id="b_all">显示全部远端弹（含 2010 年前）</label>
+      </div>
+      <div class="mactions" style="margin-top:12px">
+        <button class="btn upd" id="b_save">保存配置</button>
+        <button class="btn sync" id="b_now">⟳ 立即同步</button>
+        <button class="btn danger" id="b_clear">清除本地缓存</button>
+      </div>
+      <div class="msg" id="b_stat" style="margin-top:10px"></div>
+      <div class="hint">后端目录需包含 <b>index.json</b>（弹表）与 <b>cards/代号.json</b>（逐张卡表）。
+      随包附带的 <b>sample_data/</b> 就是这份产物，把它整个目录用 nginx 静态托管即可直接填 <b>http://你的IP:8080/data</b>；
+      没有服务器时按 README 方案 A 用 GitHub Actions + Raw 链接（零成本）。
+      若浏览器提示跨域失败（尤其 file:// 直接双击打开时），改用面板里的「批量导入 JSON」粘贴 index.json 内容，效果一致。</div>
+    </div>
+
+    <div class="pane" id="pane-form">
+      <div class="frow"><div class="fld"><label>代号 code *</label><input id="f_code" placeholder="如 M8 / 30th-2 / BW10"></div>
+        <div class="fld"><label>世代 / 商品线 era</label><input id="f_era" placeholder="如 Mega / ex★ / SV"></div></div>
+      <div class="frow"><div class="fld"><label>中文弹名 *</label><input id="f_name_cn" placeholder="如 波动探求者"></div>
+        <div class="fld"><label>日文名 name_ja</label><input id="f_name_ja" placeholder="ハドウシーカー"></div></div>
+      <div class="frow"><div class="fld"><label>商品类型</label><input id="f_type" placeholder="扩充包 / 强化包 / 预组 / 礼盒 / 收藏包 / 预告"></div>
+        <div class="fld"><label>发售日 date</label><input id="f_date" placeholder="2027-05-21"></div></div>
+      <div class="frow"><div class="fld"><label>精度 prec</label><select id="f_prec"><option value="day">day（精确到日）</option><option value="month">month（仅年份/月份）</option><option value="pending">pending（待核实）</option></select></div>
+        <div class="fld"><label>所属世代 gen</label><input id="f_gen" placeholder="MEGA世代 / 第九世代…"></div></div>
+      <div class="frow one"><div class="fld"><label>封面 / 主打 cover</label><input id="f_cover"></div></div>
+      <div class="frow one"><div class="fld"><label>机制变更与看点 mech</label><input id="f_mech"></div></div>
+      <div class="frow one"><div class="fld"><label>招牌卡（用「、」或「,」分隔）cards</label><input id="f_cards"></div></div>
+      <div class="frow one"><div class="fld"><label>备注 note</label><input id="f_note"></div></div>
+      <div class="fld"><label><input type="checkbox" id="f_verified" style="width:auto"> 已核实（verified）</label></div>
+      <div class="mactions">
+        <button class="btn upd" id="submitAdd">＋ 添加到图鉴</button>
+        <span class="mtip">必填：代号、中文弹名。同代号会覆盖旧的本地新增。</span>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-json">
+      <div class="fld"><label>粘贴 JSON（数组 [{...}] 或对象 {"sets":[{...}]}，字段同内置结构）</label>
+      <textarea id="j_text" placeholder='[{"era":"Mega","code":"M8","name_cn":"……","type":"扩充包","date":"2027-01-22","prec":"day","cover":"……","mech":"……","cards":["……"],"verified":true}]'></textarea></div>
+      <div class="mactions"><button class="btn upd" id="submitJson">导入并合并</button>
+        <span class="mtip">按 code 去重；缺省字段自动补全。</span></div>
+    </div>
+
+    <div class="pane" id="pane-url">
+      <div class="fld"><label>可信数据源 URL（返回上面同款 JSON）</label>
+      <input id="u_text" placeholder="https://.../ptcg-sets.json"></div>
+      <div class="mactions"><button class="btn upd" id="submitUrl">拉取并合并</button>
+        <span class="mtip">需该地址允许跨域(CORS)；纯浏览器无法直接抓取宝可梦官网，请先将官方表整理成 JSON 托管后再拉取。</span></div>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="mactions" style="border-top:1px solid var(--line);padding-top:14px">
+      <button class="btn" id="exportBtn">⬇ 导出当前全部数据(JSON)</button>
+      <button class="btn danger" id="clearBtn">清空本地新增</button>
+      <span class="mtip" id="localCount"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"meta": {"title": "PTCG 日版系列图鉴（2010-2026）", "total": 99, "years": "2010-2026", "eras": ["LEGEND", "BW", "BW强化", "XY", "XY BREAK", "SM", "剑盾", "SV", "Mega", "ex★"], "updated": "2026-11-30", "note": "本版已按远端官方卡表（TCGdex ja/sets，204 弹）校正 MEGA 世代代号与收录数，并补入 M2 / M2a / MC / SV10。"}, "sets": [{"era": "LEGEND", "gen": "第五世代", "code": "LB/LS/LD", "name_cn": "LEGEND 系列（BW 前奏）", "name_ja": "", "type": "扩充包", "date": "2010 年下半年", "prec": "month", "cover": "比克提尼、合众三剑客（勾帕路翁·代拉基翁·毕力吉翁）", "mech": "BW 世代的先行弹，主打\"传说宝可梦\"与跨张拼接插画（多张卡背拼成完整图）。", "cards": ["比克提尼", "勾帕路翁", "代拉基翁", "毕力吉翁"], "note": "百科仅确认 LEGEND 系列位于 BW 系列之前，各弹精确发售日本次未获可靠资料，故不标注具体日期。", "verified": false}, {"era": "BW", "gen": "第五世代", "code": "BW1", "name_cn": "黑色收集 · 白色收集", "name_ja": "コレクションBLACK／WHITE", "type": "扩充包", "date": "2010-12-17", "prec": "day", "cover": "莱希拉姆 · 捷克罗姆", "mech": "BW 世代开山弹：稀有度由符号版改为字母版，引入\"复原宝可梦\"、特性（Trait）机制；补充包自此不再封入基本能量卡。", "cards": ["莱希拉姆", "捷克罗姆", "比克提尼", "宝包茧·保母虫"], "note": "支援者卡改名「サポート」，使用后直接进弃牌区；昏厥结算顺序调整。", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW2", "name_cn": "红色收集", "name_ja": "コレクションレッド", "type": "扩充包", "date": "2011-07-15", "prec": "day", "cover": "比克提尼", "mech": "宝可梦EX（Pokemon-EX）正式登场：昏厥时对手多拿1张奖赏卡。", "cards": ["比克提尼EX", "三首恶龙", "雪妖女"], "note": "EX 机制为 BW 世代最核心的规则变更。", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW3", "name_cn": "精神驱动 · 冰雹风雪", "name_ja": "サイキック・スイート／フリーズ・ノヴァ", "type": "扩充包", "date": "2011-09-16", "prec": "day", "cover": "拉帝亚斯 · 拉帝欧斯", "mech": "超能与冰属性强化，引入大量合众新宝可梦。", "cards": ["拉帝欧斯", "拉帝亚斯", "玛狃拉"], "note": "", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW3+", "name_cn": "黑暗冲锋", "name_ja": "", "type": "扩充包", "date": "2011-12-16", "prec": "day", "cover": "等离子队（ゲーチス）", "mech": "首个以反派组织\"等离子队\"为主线的弹；新增等离子队专属属性与「ACE SPEC」单一卡种规则。", "cards": ["黑暗鸦", "酷豹", "齿轮组·齿轮怪"], "note": "ACE SPEC 规定一套牌组只能投入 1 张。", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW4", "name_cn": "龙之爆破 · 龙之刀锋", "name_ja": "ドラゴン・バースト／ドラゴン・ブレード", "type": "扩充包", "date": "2012-03-16", "prec": "day", "cover": "斧牙龙 · 双斧战龙", "mech": "龙属性主题弹，配合剧场版《酋雷姆VS圣剑士》造势。", "cards": ["双斧战龙", "赤面龙", "三首恶龙EX"], "note": "", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW5", "name_cn": "冰冻伏特 · 极寒冷焰", "name_ja": "", "type": "扩充包", "date": "2012-07-13", "prec": "day", "cover": "莱希拉姆EX · 捷克罗姆EX", "mech": "黑白双龙 EX 版本回归，对应《黑2·白2》热度的第一弹。", "cards": ["捷克罗姆EX", "莱希拉姆EX", "电击魔兽"], "note": "日文名本次未逐字核实，以中文译名为准。", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW6", "name_cn": "等离子疾风", "name_ja": "プラズマゲイル", "type": "扩充包", "date": "2012-09-14", "prec": "day", "cover": "等离子队 · 酋雷姆", "mech": "等离子队体系补完，配合\"等离子队启动牌组30\"预组发售。", "cards": ["酋雷姆EX", "泥偶巨人", "三合一磁怪"], "note": "", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW7", "name_cn": "螺旋力量 · 雷电拳击", "name_ja": "アクスパイラル／サンダークロー", "type": "扩充包", "date": "2012-12-14", "prec": "day", "cover": "酋雷姆（焰白·暗黑）", "mech": "双版本弹，对应《黑2·白2》的焰白酋雷姆与暗黑酋雷姆。", "cards": ["焰白酋雷姆EX", "暗黑酋雷姆EX", "龙卷云·雷电云"], "note": "", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW8", "name_cn": "巨大加农", "name_ja": "ジャイアントロー", "type": "扩充包", "date": "2013-02-01", "prec": "day", "cover": "盖诺赛克特 · 超梦", "mech": "BW 世代最后的常规扩充弹之一，虫属性与幻之宝可梦比重高。", "cards": ["盖诺赛克特EX", "超梦", "盖诺赛克特（中毒形态）"], "note": "", "verified": true}, {"era": "BW", "gen": "第五世代", "code": "BW-EX", "name_cn": "闪亮收集 / EX对战加速", "name_ja": "シャイニングコレクション／EXバトルAccelerate", "type": "强化包", "date": "2013-02-01 / 2013-07-13", "prec": "day", "cover": "BW 世代高罕卡重集", "mech": "BW 收尾收藏线：闪亮收集主打 BW 全图闪卡重印；EX对战加速则面向对战补强。", "cards": ["莱希拉姆EX", "捷克罗姆EX", "比克提尼EX"], "note": "", "verified": true}, {"era": "BW强化", "gen": "第五世代", "code": "BW-SP", "name_cn": "龙之精选", "name_ja": "ドラゴンセレクション", "type": "强化包", "date": "2012-01-27", "prec": "day", "cover": "龙属性精选重印", "mech": "以龙属性为主题的精选重印包，收录 BW1-BW3 的高人气卡。", "cards": ["暴飞龙", "烈咬陆鲨", "哈克龙"], "note": "", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY1", "name_cn": "收集X · 收集Y", "name_ja": "コレクションX／コレクションY", "type": "扩充包", "date": "2013-12-05", "prec": "month", "cover": "哲尔尼亚斯 · 伊裴尔塔尔", "mech": "XY 世代开山弹：宝可梦EX 自 BW 之后正式回归；先攻方第一回合不得使用招式。", "cards": ["哲尔尼亚斯EX", "伊裴尔塔尔EX", "甲贺忍蛙", "妖火红狐"], "note": "", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY2", "name_cn": "狂野烈焰", "name_ja": "ワイルドブレイズ", "type": "扩充包", "date": "2014-04-18", "prec": "month", "cover": "Mega 喷火龙X／Y", "mech": "M 进化（Mega Evolution）首次登场：进化完成后回合立即结束，同时配套「超级进化对战牌组60 M喷火龙EX」。", "cards": ["M喷火龙EX", "喷火龙EX"], "note": "M 进化对普通进化效果同样适用。", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY3", "name_cn": "升力之拳", "name_ja": "ライジングフィスト", "type": "扩充包", "date": "2014-07-18", "prec": "month", "cover": "超梦EX · 路卡利欧EX", "mech": "格斗与超能主题，\"路卡利欧EX 60张激斗牌组\"同期发售。", "cards": ["超梦EX", "路卡利欧EX", "怪力"], "note": "", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY4", "name_cn": "幻影之门", "name_ja": "ファントムゲート", "type": "扩充包", "date": "2014-08-07", "prec": "month", "cover": "胡帕", "mech": "幻之宝可梦主题弹，引入\"幻之门\"概念；配套\"超强钢铁锁链牌组60（坚盾剑怪EX+帝牙卢卡EX）\"。", "cards": ["胡帕", "坚盾剑怪EX", "帝牙卢卡EX"], "note": "", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY5", "name_cn": "盖亚火山 · 潮汐风暴", "name_ja": "ガイアボルケーノ／タイダルストーム", "type": "扩充包", "date": "2014-12-12", "prec": "day", "cover": "固拉多 · 盖欧卡", "mech": "原始回归（Primal）主题双版本弹，对应《欧米茄红宝石·阿尔法蓝宝石》。", "cards": ["原始固拉多EX", "原始盖欧卡EX", "熔岩队·海洋队"], "note": "发售日期已核实。", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY5.5", "name_cn": "熔岩队VS海洋队 双重危机", "name_ja": "ダブルクライシス", "type": "扩充包", "date": "2015-01-29", "prec": "month", "cover": "熔岩队 · 海洋队", "mech": "首个以两个对立组织为主线的剧情向弹，训练家卡比重极高。", "cards": ["大吾（训练家卡）", "赤焰松", "水梧桐"], "note": "", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY6", "name_cn": "绿宝石破坏", "name_ja": "エメラルドブレイク", "type": "扩充包", "date": "2015-03-13", "prec": "day", "cover": "Mega 烈空坐EX", "mech": "烈空坐 M 进化登场，配套\"超级进化对战牌组60 M烈空坐EX\"。", "cards": ["M烈空坐EX", "烈空坐EX"], "note": "发售日期已核实。", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY-SP", "name_cn": "蓝色冲击 · 红色闪光", "name_ja": "青い衝撃／赤い閃光", "type": "扩充包", "date": "2015-09-25", "prec": "day", "cover": "Xerneas/Yveltal 闪光版", "mech": "双版本弹，主打闪光（色违）插画与高罕收藏。", "cards": ["闪光哲尔尼亚斯EX", "闪光伊裴尔塔尔EX"], "note": "发售日期已核实。", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY-CP", "name_cn": "EX×M×BREAK 概念包", "name_ja": "コンセプトパック EX×M×BREAK", "type": "概念包", "date": "2016 年", "prec": "month", "cover": "三种机制汇总", "mech": "把 EX／M 进化／BREAK 三种机制整合的入门包，也是系列中罕见的在补充包内封入基本能量卡的商品。", "cards": ["EX 宝可梦", "M 进化宝可梦", "BREAK 宝可梦"], "note": "百科细节章节明确记载该弹封入基本能量卡。", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY-20th", "name_cn": "20周年补充包", "name_ja": "20th Anniversary X／Y Collection", "type": "收藏包", "date": "2016 年", "prec": "month", "cover": "初代 151 精选重印", "mech": "宝可梦卡牌 20 周年纪念弹，收录自 1996 年起的高人气卡重印版。", "cards": ["初代皮卡丘", "喷火龙", "超梦"], "note": "", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY9", "name_cn": "觉醒超王", "name_ja": "めざめる超王", "type": "扩充包", "date": "2016-03-17", "prec": "day", "cover": "超梦 · 胡帕", "mech": "超能力属性主题弹，\"超王\"指超梦与相关幻之存在。", "cards": ["超梦EX", "胡帕EX", "沙奈朵BREAK"], "note": "发售日期已核实。", "verified": true}, {"era": "XY", "gen": "第六世代", "code": "XY10", "name_cn": "爆热的斗士 · 冷酷的反逆者", "name_ja": "爆熱の闘士／冷酷の反逆者", "type": "扩充包", "date": "2016-06-16", "prec": "day", "cover": "焰后·炎上系 · 火箭队", "mech": "XY 世代收尾双版本弹。", "cards": ["火焰鸡BREAK", "超级路卡利欧EX"], "note": "发售日期已核实。", "verified": true}, {"era": "XY BREAK", "gen": "第六世代", "code": "XY7", "name_cn": "恶棍之环", "name_ja": "バンデットリング", "type": "扩充包", "date": "2015-06-19", "prec": "day", "cover": "火箭队 ·  BREAK 机制", "mech": "自本弹起进入 XY BREAK 子系列：新增 BREAK 进化宝可梦（HP/招式独立、昏厥仅拿1张奖赏）。", "cards": ["皮卡丘BREAK", "阿柏怪BREAK", "叉字蝠BREAK"], "note": "百科明确\"从第8个补充包开始进入 XY BREAK\"，即本弹起。", "verified": true}, {"era": "XY BREAK", "gen": "第六世代", "code": "XY8", "name_cn": "破天之怒", "name_ja": "破天の怒り", "type": "扩充包", "date": "2015-12-10", "prec": "day", "cover": "骑拉帝纳 · 破坏者", "mech": "BREAK 机制深化，引入\"破天之怒\"主题的多阶段进化体系。", "cards": ["骑拉帝纳BREAK", "帝牙卢卡BREAK", "帕路奇亚BREAK"], "note": "发售日期已核实。", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM1", "name_cn": "收集太阳 · 收集月亮", "name_ja": "コレクションサン／コレクションムーン", "type": "扩充包", "date": "2016-12-17", "prec": "month", "cover": "索尔迦雷欧 · 露奈雅拉", "mech": "SM 世代开山弹：首次推出宝可梦GX；废除\"第一刷\"标识，卡牌边缘改为白色。", "cards": ["索尔迦雷欧GX", "露奈雅拉GX", "狙射树枭GX", "炽焰咆哮虎GX", "西狮海壬GX"], "note": "配套三套\"初始之组GX\"（草/火/水御三家）。", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM2-EX", "name_cn": "强化扩充包 太阳＆月亮", "name_ja": "強化拡張パック サン＆ムーン", "type": "强化包", "date": "2017 年", "prec": "month", "cover": "GX 对战补强", "mech": "面向对战环境的强化扩充包（对战向精选）。", "cards": ["GX 宝可梦补强卡", "训练家卡"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM2", "name_cn": "阿罗拉的月光 · 等待你的岛屿", "name_ja": "アローラの月光／あなたの待つ島", "type": "扩充包", "date": "2017-03-10", "prec": "month", "cover": "阿罗拉形态宝可梦", "mech": "阿罗拉地区形态主题，大量地区形态（Aloian）宝可梦首次入卡。", "cards": ["阿罗拉雷丘GX", "鬃岩狼人", "卡璞・哞哞"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM3", "name_cn": "望见战斗之虹 · 吞噬光明的黑暗", "name_ja": "闘う虹を見た／光を呑むヤミ", "type": "扩充包", "date": "2017-04-21", "prec": "month", "cover": "暴飞龙GX · 班基拉斯GX", "mech": "Mega 宝可梦以 GX 形态复刻登场，衔接对战与收藏双需求。", "cards": ["暴飞龙GX", "班基拉斯GX", "阿罗拉九尾"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM4", "name_cn": "觉醒的勇者 · 超次元的暴兽", "name_ja": "目覚める勇者／超次元の暴獣", "type": "扩充包", "date": "2017-08-03", "prec": "month", "cover": "无极汰那? 究极异兽", "mech": "究极异兽（Ultra Beast）登场，\"究极之洞\"剧情开启。", "cards": ["虚吾伊德GX", "爆肌蚊GX", "费洛美螂GX", "电束木GX"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM5", "name_cn": "究极之日 · 究极之月", "name_ja": "ウルトラサン／ウルトラムーン", "type": "扩充包", "date": "2017-11-24", "prec": "month", "cover": "奈克洛兹玛", "mech": "对应《究极之日·究极之月》，究极异兽体系全面展开；配套\"牌组构筑之盒\"。", "cards": ["究极奈克洛兹玛GX", "索尔迦雷欧GX", "露奈雅拉GX"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM-ADV", "name_cn": "THE BEST OF XY / GX究极闪光 / 联手明星大集合", "name_ja": "THE BEST OF XY／GXアルティメットシャイニング／TAG TEAM GX タッグオールスターズ", "type": "高级包", "date": "2017-2019", "prec": "month", "cover": "高罕收藏线", "mech": "SM 世代的高级/收藏扩充包线：重印 XY 精选、GX 高罕闪卡、TAG TEAM 全汇总。", "cards": ["XY 精选重印卡", "GX 究极闪卡", "TAG TEAM GX 汇总"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM-BOX", "name_cn": "顶级训练家收藏箱（各版本）", "name_ja": "トッププレイヤーコレクション", "type": "礼盒", "date": "2017-2019", "prec": "month", "cover": "卡组直接成型", "mech": "面向进阶玩家的礼盒线，内含成型牌组、卡盒、卡垫与收纳，是入坑捷径。", "cards": ["成型 60 张牌组", "卡套/卡盒"], "note": "", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM5+", "name_cn": "究极之力 / 禁断之光", "name_ja": "ウルトラフォース／禁断のライト", "type": "强化包", "date": "2018 年", "prec": "month", "cover": "究极异兽强化", "mech": "究极之日/月的后续强化包，扩展究极异兽与相关训练家卡。", "cards": ["银伴战兽GX", "纸御剑GX"], "note": "该两弹的精确日期本次未获可靠资料。", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM6", "name_cn": "裂空领袖", "name_ja": "裂空のリーダー", "type": "扩充包", "date": "2018 年", "prec": "month", "cover": "烈空坐", "mech": "龙属性与飞行属性主题弹。", "cards": ["烈空坐GX", "暴飞龙GX", "音波龙"], "note": "精确日期未获可靠资料。", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM7", "name_cn": "超爆冲击 / 联手伏特", "name_ja": "超爆インパクト／共闘ボルテージ", "type": "扩充包", "date": "2018 年", "prec": "month", "cover": "TAG TEAM GX 登场", "mech": "SM 世代后期引入\"TAG TEAM GX\"（两只宝可梦联手的一张卡），大幅改变组队思路。", "cards": ["TAG TEAM GX 系列卡", "捷拉奥拉GX"], "note": "TAG TEAM GX 首发弹的精确归属与日期本次未完全核实。", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM8", "name_cn": "双重火焰 · 奇迹双子", "name_ja": "ダブルフレイム／ミラクルツイン", "type": "扩充包", "date": "2019 年", "prec": "month", "cover": "伊布家族 · 双胞主题", "mech": "TAG TEAM 体系延续，伊布家族与\"双子\"概念主打。", "cards": ["火伊布GX", "水伊布GX", "雷伊布GX", "TAG TEAM GX 太阳伊布&代欧奇希斯"], "note": "配套\"初始之组 TAG TEAM GX\"。", "verified": true}, {"era": "SM", "gen": "第七世代", "code": "SM9", "name_cn": "起源改写", "name_ja": "", "type": "扩充包", "date": "2019 年", "prec": "month", "cover": "超梦 · 梦幻", "mech": "SM 世代收尾弹，主打初代幻之宝可梦与\"超梦&梦幻GX特别牌组\"。", "cards": ["超梦GX", "梦幻GX", "TAG TEAM 超梦&梦幻GX"], "note": "精确日期未获可靠资料。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S2", "name_cn": "叛逆冲突", "name_ja": "", "type": "扩充包", "date": "2020 年", "prec": "month", "cover": "苍响VMAX · 藏玛然特VMAX", "mech": "第二弹扩充包，剑盾传说宝可梦 VMAX 登场。", "cards": ["苍响VMAX", "藏玛然特VMAX"], "note": "精确日期本次未获可靠资料。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S2a", "name_cn": "爆炎足行", "name_ja": "ヒートラン", "type": "强化包", "date": "2020 年", "prec": "month", "cover": "火属性与连击", "mech": "强化扩充包线。", "cards": ["火属性 V/VMAX"], "note": "精确日期未获可靠资料。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S3", "name_cn": "无极领域", "name_ja": "", "type": "扩充包", "date": "2020 年", "prec": "month", "cover": "无极汰那VMAX", "mech": "以冠之雪原\"无极汰那\"为主题的弹，VMAX 阵容继续扩张。", "cards": ["无极汰那VMAX", "毒属性 V"], "note": "本弹与\"未来进化\"的代号对应关系未核实，故中文名列示。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S3R", "name_cn": "传说的鼓动", "name_ja": "伝説の鼓動", "type": "强化包", "date": "2020 年", "prec": "month", "cover": "历代传说宝可梦", "mech": "传说宝可梦主题强化包，收藏向高罕集中。", "cards": ["历代封面神 V/VMAX"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S1", "name_cn": "剑 · 盾", "name_ja": "ソード／シールド", "type": "扩充包", "date": "2020-01-31", "prec": "day", "cover": "苍响 · 藏玛然特 · 梦幻V", "mech": "剑盾世代开山弹：宝可梦V / VMAX 登场（V 昏厥拿2张、VMAX 拿3张奖赏卡）；妖精属性并入超、毒并入恶。", "cards": ["梦幻V", "苍响V", "藏玛然特V", "轰擂金刚猩VMAX", "闪焰王牌VMAX", "千面避役VMAX"], "note": "先攻方最初回合不能使用支援者卡；抵抗力改为 -30。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S1a", "name_cn": "VMAX崛起", "name_ja": "VMAXライジング", "type": "强化包", "date": "2020-02-07", "prec": "day", "cover": "轰擂金刚猩VMAX · 闪焰王牌VMAX · 千面避役VMAX", "mech": "强化扩充包（全70种，含 s1a 编号），VMAX 体系首次补强，SR 全图卡为收藏主力。", "cards": ["轰擂金刚猩VMAX", "闪焰王牌VMAX", "千面避役VMAX", "大嘴娃V"], "note": "官方页面确认：2020 年 2 月 7 日（周五）发售，代号 s1a。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S4", "name_cn": "惊天伏特攻击", "name_ja": "", "type": "扩充包", "date": "2020-11-27", "prec": "month", "cover": "皮卡丘VMAX", "mech": "电属性与皮卡丘主题大弹，繁中版自本弹起与日版进度一致。", "cards": ["皮卡丘VMAX", "捷拉奥拉V"], "note": "繁中同步起点已由百科确认，具体日版日期以百科对应关系排序为准。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S4A", "name_cn": "閃色明星V", "name_ja": "シャイニースターV", "type": "高级包", "date": "2021 年", "prec": "month", "cover": "闪光宝可梦 V", "mech": "高级扩充包：以\"色违（闪光）\"宝可梦为卖点的收藏向弹。", "cards": ["闪光伊布V", "闪光皮卡丘V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S5", "name_cn": "一击大师 · 连击大师", "name_ja": "いちげきマスター／れんげきマスター", "type": "扩充包", "date": "2021 年", "prec": "month", "cover": "武道熊师（一击/连击）", "mech": "双版本弹，围绕\"一击流/连击流\"武道熊师构建两套战术。泰文、印尼版自本弹起与日版同步。", "cards": ["一击流武道熊师VMAX", "连击流武道熊师VMAX"], "note": "百科确认\"一击大师·连击大师\"为泰/印尼同步起点。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S5R", "name_cn": "雙璧戰士", "name_ja": "", "type": "强化包", "date": "2021 年", "prec": "month", "cover": "黑白双龙", "mech": "莱希拉姆与捷克罗姆主题强化包。", "cards": ["莱希拉姆V", "捷克罗姆V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S7", "name_cn": "摩天巔峰 · 蒼空烈流", "name_ja": "", "type": "扩充包", "date": "2021 年", "prec": "month", "cover": "钢铠鸦 · 始祖大鸟", "mech": "飞行与钢属性主题双版本弹。", "cards": ["钢铠鸦VMAX", "快龙V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S6", "name_cn": "银白战枪 · 漆黑幽魂", "name_ja": "白銀のランス／漆黒のルーゴ", "type": "扩充包", "date": "2021-05-14", "prec": "month", "cover": "蕾冠王（白马/黑马）", "mech": "对应《冠之雪原》的\"王冠雪地\"双版本弹，V-UNION（合体卡）机制登场。", "cards": ["白马蕾冠王VMAX", "黑马蕾冠王VMAX", "超梦V-UNION"], "note": "V-UNION：由多张卡叠放组成一只宝可梦，配套\"特别卡组 超梦/甲贺忍蛙/苍响 V-UNION\"。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S6a", "name_cn": "伊布英雄", "name_ja": "エーブイヒーローズ", "type": "强化包", "date": "2021-06-18", "prec": "month", "cover": "伊布家族全员", "mech": "伊布与八/九种进化型全员 V 化的高人气收藏包，SR 与彩闪为市场热点。", "cards": ["伊布V", "水伊布V", "雷伊布V", "太阳伊布V", "月亮伊布V", "仙子伊布V"], "note": "该包是日版近年溢价最严重的强化包之一。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "P25", "name_cn": "25周年收藏版 / 25周年黄金纪念箱", "name_ja": "25th Anniversary Collection", "type": "收藏包", "date": "2021-10-22", "prec": "month", "cover": "皮卡丘 25 周年", "mech": "宝可梦卡牌 25 周年官方纪念商品，含 25 周年特典卡与\"插画师收藏\"系列，是近年最具话题性的重印弹之一。", "cards": ["25周年皮卡丘", "初代喷火龙（25周年版）", "25周年特典卡"], "note": "25 周年收藏版与\"黄金纪念箱\"为同一年度商品线。", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S-ADV", "name_cn": "VMAX絕群壓軸 / 天地万物VSTAR", "name_ja": "", "type": "高级包", "date": "2021-2022", "prec": "month", "cover": "V / VSTAR 精选汇总", "mech": "高级扩充包线：VMAX 汇总重印与 VSTAR 主题大合集（后者为剑盾世代收官收藏弹）。", "cards": ["VMAX 精选", "VSTAR 精选"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S8a", "name_cn": "对战地区", "name_ja": "バトルリージョン", "type": "强化包", "date": "2022 年", "prec": "month", "cover": "三圣鸟", "mech": "关都三圣鸟主题强化包，对战向补强。", "cards": ["火焰鸟V", "急冻鸟V", "闪电鸟V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S9", "name_cn": "时间观察者 · 空间魔术师", "name_ja": "時の観察者／空間の魔術師", "type": "扩充包", "date": "2022 年", "prec": "month", "cover": "帝牙卢卡VSTAR · 帕路奇亚VSTAR", "mech": "VSTAR 与\"VSTAR 力量（스타 power）\"机制登场：一局只能使用一次强力效果。", "cards": ["帝牙卢卡VSTAR", "帕路奇亚VSTAR", "起源形态 V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S9a", "name_cn": "黑暗亡灵", "name_ja": "ダークファンタズマ", "type": "强化包", "date": "2022 年", "prec": "month", "cover": "恶/幽灵属性", "mech": "恶与幽灵属性主题强化包。", "cards": ["达克莱伊VSTAR", "月亮伊布V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S9b", "name_cn": "强化扩充包 Pokémon GO", "name_ja": "ポケモンGO", "type": "强化包", "date": "2022 年", "prec": "month", "cover": "Pokémon GO 联动", "mech": "与 Pokémon GO 联动的强化包，收录游戏内元素风格卡。", "cards": ["美录梅塔V", "GO 主题训练家卡"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S10", "name_cn": "迷途深渊", "name_ja": "ロストアビス", "type": "扩充包", "date": "2022 年", "prec": "month", "cover": "Lost Box（失落区域）机制", "mech": "引入\"Lost Box\"规则要素，弃牌区成为资源池的卡组流派成型。", "cards": ["失乐园体系卡", "黑夜魔灵V"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S10a", "name_cn": "白热奥秘", "name_ja": "", "type": "强化包", "date": "2022 年", "prec": "month", "cover": "钢/冰属性", "mech": "强化包线。", "cards": ["铝钢龙VMAX"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S11", "name_cn": "思维激荡", "name_ja": "", "type": "扩充包", "date": "2022 年", "prec": "month", "cover": "沙奈朵VSTAR", "mech": "剑盾世代末期弹，VSTAR 阵容完善；繁中版同步在售。", "cards": ["沙奈朵VSTAR", "思维/心灵主题训练家卡"], "note": "", "verified": true}, {"era": "剑盾", "gen": "第八世代", "code": "S8", "name_cn": "星星誕生", "name_ja": "星の誕生", "type": "扩充包", "date": "2022-01-28", "prec": "month", "cover": "光辉宝可梦（Shining）", "mech": "引入\"光辉宝可梦\"稀有卡（Shining，全图金色闪），收藏热度极高。", "cards": ["光辉皮卡丘", "光辉伊布", "梦幻V"], "note": "光辉宝可梦首次登场的具体弹归属以百科列表为准。", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV1S / SV1V", "name_cn": "朱 · 紫", "name_ja": "スカーレット／バイオレット", "type": "扩充包", "date": "2023-01-20", "prec": "day", "cover": "故勒顿 · 密勒顿", "mech": "SV 世代开山弹：宝可梦 ex 正式取代 V/VMAX 成为新世代核心机制（昏厥拿2张奖赏）。", "cards": ["故勒顿ex", "密勒顿ex", "喷火龙ex", "妙蛙花ex"], "note": "日版首次以\"ex\"为世代核心标签；简中版对应 9.0 亘古开来。", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV1A", "name_cn": "三连音爆", "name_ja": "", "type": "强化包", "date": "2023-03-10", "prec": "day", "cover": "三首恶龙ex · 太晶化前奏", "mech": "SV1 世代的强化补充弹。", "cards": ["三首乐龙ex", "音爆主题卡"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV2D / SV2P", "name_cn": "碟旋暴击 · 冰雪险境", "name_ja": "", "type": "扩充包", "date": "2023-04-14", "prec": "day", "cover": "太晶化宝可梦ex（奇树 · 古鲁夏）", "mech": "引入\"太晶化（Tera）\"机制：对应游戏中的太晶属性，卡组属性搭配出现新解法。", "cards": ["太晶化ex 系列", "电属性/冰属性 ex"], "note": "双版本封面对应游戏角色奇树与古鲁夏。", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV2A", "name_cn": "初代151", "name_ja": "SV2A 初代151", "type": "收藏包", "date": "2023-06-16", "prec": "day", "cover": "关都 151 只全员", "mech": "以初代全国图鉴 001-151 为主题的复刻收藏弹，是 2023 年溢价最严重的一弹。", "cards": ["初代御三家 ex", "超梦ex", "梦幻ex", "化石翼龙ex"], "note": "简中版\"151\"系列即对应本弹产品线。", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV3", "name_cn": "黑炎支配者", "name_ja": "SV3 黑炎支配者", "type": "扩充包", "date": "2023-07-28", "prec": "day", "cover": "焰后蜥? 黑炎主题", "mech": "火与恶属性主题的强化对战弹。", "cards": ["火/恶 ex 系列"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV3A", "name_cn": "狂暴冲浪", "name_ja": "SV3A 狂暴冲浪", "type": "强化包", "date": "2023-09-22", "prec": "day", "cover": "水属性与连协", "mech": "水属性主题的强化补充包。", "cards": ["水属性 ex"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV4K / SV4M", "name_cn": "古代的咆哮 · 未来闪光", "name_ja": "SV4K／SV4M", "type": "扩充包", "date": "2023-10-27", "prec": "day", "cover": "故勒顿（古代）· 密勒顿（未来）", "mech": "\"古代/未来\"双版本弹，围绕悖谬宝可梦（Paradox）构建两种战术风格。", "cards": ["古代故勒顿ex", "未来密勒顿ex"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV4A", "name_cn": "闪耀宝藏", "name_ja": "シャイニートレジャー", "type": "强化包", "date": "2023-12-01", "prec": "day", "cover": "回归宝可梦（昔 ex）", "mech": "引入\"回归宝可梦 ex\"：让 BW/XY/SM 时代的人气宝可梦以 ex 形态重新入环境。", "cards": ["回归宝可梦 ex", "高罕收藏卡"], "note": "本弹是收藏向溢价最集中的强化包之一。", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV5K / SV5M", "name_cn": "狂野之力 · 异度审判", "name_ja": "SV5K／SV5M", "type": "扩充包", "date": "2024-01-26", "prec": "day", "cover": "双版本主题", "mech": "2024 年开山双版本弹。", "cards": ["ex 系列", "太晶化 ex"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV5A", "name_cn": "绯色迷雾", "name_ja": "SV5A 绯色迷雾", "type": "强化包", "date": "2024-03-22", "prec": "day", "cover": "强化补强", "mech": "SV5 后续强化包。", "cards": ["高罕全图卡"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV6", "name_cn": "变幻假面", "name_ja": "SV6 变幻假面", "type": "扩充包", "date": "2024-04-26", "prec": "day", "cover": "百变怪 · 变化主题", "mech": "以\"变身/伪装\"为核心的主题弹。", "cards": ["百变怪ex", "幻之主题卡"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV6A", "name_cn": "暗夜行者", "name_ja": "SV6A 暗夜行者", "type": "强化包", "date": "2024-06-07", "prec": "day", "cover": "恶/幽灵主题", "mech": "暗夜主题强化包。", "cards": ["恶属性 ex", "幽灵属性 ex"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV7", "name_cn": "星晶奇迹", "name_ja": "", "type": "扩充包", "date": "2024-07-19", "prec": "day", "cover": "星晶（Tera Star）", "mech": "引入\"星晶\"系列高罕工艺卡，太晶化体系的收藏线大幅强化。", "cards": ["星晶 ex", "太晶化 ex"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV7A", "name_cn": "乐园腾龙", "name_ja": "SV7A 乐园腾龙（龙的乐园）", "type": "强化包", "date": "2024-09-13", "prec": "day", "cover": "龙属性全员", "mech": "龙属性主题强化包，收藏与对战双线热点。", "cards": ["龙属性 ex 系列"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV8", "name_cn": "超电突围", "name_ja": "SV8 超电突围", "type": "扩充包", "date": "2024-10-18", "prec": "day", "cover": "电属性与突破主题", "mech": "2024 年第四季度的主力对战弹。", "cards": ["电属性 ex"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV8A", "name_cn": "太晶盛典", "name_ja": "SV8A 太晶盛典", "type": "强化包", "date": "2024-12-08", "prec": "day", "cover": "太晶化 ex 汇总", "mech": "年末大弹，太晶化体系与高罕收藏集中释放。", "cards": ["太晶化 ex", "彩闪高罕"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV9", "name_cn": "对战搭档", "name_ja": "SV9 バトルペアーズ", "type": "扩充包", "date": "2025-01-24", "prec": "day", "cover": "组合宝可梦（Partner）", "mech": "引入\"搭档/组合\"机制：训练家与宝可梦联动的新型卡片设计，改变支援者卡的使用节奏。", "cards": ["组合 ex", "训练家联动卡"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV9A", "name_cn": "热风竞技场", "name_ja": "SV9A 熱風アリーナ", "type": "强化包", "date": "2025-03-14", "prec": "day", "cover": "竞技向补强", "mech": "面向赛事环境的强化包。", "cards": ["高罕全图卡"], "note": "", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV11a / SV11b", "name_cn": "纯白闪焰 · 漆黑伏特（156 复刻）", "name_ja": "SV11a／SV11b", "type": "扩充包", "date": "2025-06-06", "prec": "day", "cover": "莱希拉姆 ex · 捷克罗姆 ex · 比克提尼", "mech": "复刻第五世代合众 156 种宝可梦；首次引入全新稀有度 BWR（BW Rare，黑白极简风格），致敬《黑·白》。", "cards": ["莱希拉姆 ex（BWR）", "捷克罗姆 ex（BWR）", "比克提尼（BWR）", "大量 AR/SAR 插画卡"], "note": "每包 7 张、瘦盒 20 包；肥盒 1 盒 4 包、每包 35 张且保证至少 1 张 AR。BWR 比克提尼为赛事奖励卡（名额有限）。", "verified": true}, {"era": "SV", "gen": "第九世代", "code": "SV10", "name_cn": "火箭队的荣耀", "name_ja": "ロケット団の栄光", "type": "扩充包", "date": "2025 年", "prec": "month", "cover": "火箭队（ロケット団）全员", "mech": "以火箭队为主线的 SV 世代弹：喵喵、果然翁、超梦、阿柏怪·双弹瓦斯等经典阵容回归，并补充对应的 ex 与训练家卡体系。", "cards": ["火箭队体系卡", "超梦 ex", "喵喵"], "note": "代号 SV10 与卡表 132 种已经远端官方卡表确认；精确发售日待官网新闻核实（跑一次后端 sync 即可自动补入）。", "verified": false}, {"era": "Mega", "gen": "第九世代", "code": "M1L / M1S", "name_cn": "MEGA Brave · MEGA Symphonia", "name_ja": "メガブレイブ／メガシンフォニア", "type": "扩充包", "date": "2025-08-01", "prec": "day", "cover": "Mega 进化宝可梦 ex", "mech": "全新\"MEGA（M）\"世代开山弹：Mega 进化以 ex 形态全面回归，引入 Mega 专属稀有度体系。", "cards": ["Mega 宝可梦 ex", "金色 Mega 高罕卡", "路卡利欧 Mega ex"], "note": "官方主题语：\"超越极限的 Mega 进化激战\"；每包 5 张，单包 180 日元（含税）。", "verified": true}, {"era": "Mega", "gen": "第九世代", "code": "M 礼盒", "name_cn": "MEGA 双盒套装 / MEGA 中心套装 / MEGA 珍藏宝盒", "name_ja": "MEGA BOX 系列", "type": "礼盒", "date": "2025-08-01", "prec": "day", "cover": "莉莉艾 · 阿塞罗拉", "mech": "围绕 M1 弹的官方套装线：双盒装（6350 日元）与中心套装（12800 日元），含卡垫、卡盒、伤害指示物、亚克力标志等全套配件。", "cards": ["强化包 2BOX×2", "卡垫 64 枚×2", "卡盒", "伤害计算工具", "亚克力标志套装"], "note": "配件与价格信息来自本轮检索到的公开情报。", "verified": true}, {"era": "Mega", "gen": "第九世代", "code": "M 预组", "name_cn": "超级耿鬼 ex · 超级蒂安希 ex", "name_ja": "START DECK Mega", "type": "预组", "date": "2025-09-05", "prec": "day", "cover": "Mega 耿鬼 ex / Mega 蒂安希 ex", "mech": "配合 MEGA 世代推出的入门预组，开箱即可上手 Mega 机制。", "cards": ["Mega 耿鬼ex", "Mega 蒂安希ex"], "note": "", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "M3", "name_cn": "无归零（ムニキスゼロ）", "name_ja": "ムニキスゼロ", "type": "扩充包", "date": "2026-01-23", "prec": "day", "cover": "Mega基格尔德 ex（《宝可梦传说 Z-A》主题）", "mech": "MEGA 世代第三弹，首个完全以《宝可梦传说 Z-A》为蓝本的扩充包；封面 Mega 基格尔德 ex，弹名取自其专属技「无归之光」并暗含 MZ（Mega Zygarde／Team MZ）。收录约 80 种。", "cards": ["Mega基格尔德 ex", "路卡利欧", "基格尔德", "比克提尼"], "note": "代号 M3 经 Bulbapedia 确认；发售日来自宝可梦卡牌日文官网新闻。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "M4", "name_cn": "忍者纺锤（ニンジャスピナー）", "name_ja": "ニンジャスピナー", "type": "扩充包", "date": "2026-03-13", "prec": "day", "cover": "忍者／手里剑主题（封面宝可梦待核实）", "mech": "MEGA 世代第四弹（代号待官方确认），主打忍者风格宝可梦与旋转／手里剑主题，持续扩充 Mega 进化与对战环境。", "cards": ["（逐张卡表请查官方）"], "note": "代号 M4 与收录 120 种已经远端官方卡表确认（TCGdex ja/sets）；发售日 2026-03-13 来自官网新闻。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "M5", "name_cn": "深渊之眼（アビスアイ）", "name_ja": "アビスアイ", "type": "扩充包", "date": "2026-05-22", "prec": "day", "cover": "Mega达克莱伊 ex（全恶系构筑弹）", "mech": "MEGA 世代第五弹，朱紫时代首个全恶属性主题弹，联动《传说 Z-A》世界观，主打「异常状态控场+瞬杀」。新机制：暗影恶能量（保护备战恶系免伤）、厄运铃铛（强制双方前场混乱、恶系免疫）；Mega 达克莱伊 ex 二恶能打 110（备战带伤再+110），三恶能使对手异常状态宝可梦直接昏厥。收录基础 81 + 隐藏≈120 种。", "cards": ["Mega达克莱伊 ex", "Mega水晶灯火灵 ex", "Mega龙头地鼠 ex", "Mega捷拉奥拉 ex", "古玉鱼", "萨戮德"], "note": "代号 M5 经官网与远端卡表确认；卡表收录 118 种（后端同步自动填入）。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "M6", "name_cn": "风暴翡翠（ストームエメラルダ）", "name_ja": "ストームエメラルダ", "type": "扩充包", "date": "2026-07-31", "prec": "day", "cover": "Mega烈空坐 ex（水／龙主题）", "mech": "MEGA 世代第六弹（代号待官方确认），主打 Mega 烈空坐 ex（招式按己方水能量数 ×50 输出），围绕水属性与飞行／龙系强化。", "cards": ["Mega烈空坐 ex", "烈空坐"], "note": "代号 M6 已确认（远端卡表 113 种）；发售日 2026-07-31 来自官网新闻。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "スターターex", "name_cn": "起始卡组 ex（伊布／索罗亚克／新叶喵）", "name_ja": "スターターセットex 3種", "type": "预组", "date": "2026-07-31", "prec": "day", "cover": "伊布 ex · 索罗亚＆索罗亚克 ex · ニャオハ＆マスカーニャ ex", "mech": "与「风暴翡翠」同日发售的 3 款即开即用构筑卡组（伊布 ex、索罗亚＆索罗亚克 ex、新叶喵＆茂司基尼 ex），面向新手对战入门。", "cards": ["伊布 ex", "索罗亚克 ex", "マスカーニャ ex"], "note": "发售日与 3 款阵容来自官网新闻。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "30th", "name_cn": "30 周年庆典（30th CELEBRATION）", "name_ja": "拡張パック 30th CELEBRATION", "type": "扩充包", "date": "2026-09-16", "prec": "day", "cover": "超级喷火龙（30 周年世界同步发售）", "mech": "宝可梦卡牌 30 周年纪念弹，全球同步发售；复刻历代人气卡面并加入周年纪念工艺，是年度收藏线重头戏。", "cards": ["喷火龙", "历代人气复刻卡"], "note": "发售日 2026-09-16 与「世界同时发售」来自官网新闻；远端官方代号为 M6a，卡表收录 176 种。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "30th-PD", "name_cn": "30周年 高级卡组套装（太阳伊布·月亮伊布）", "name_ja": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー", "type": "礼盒", "date": "2026-09-16", "prec": "day", "cover": "太阳伊布 · 月亮伊布", "mech": "30 周年系列的高端卡组礼盒，主打太阳伊布与月亮伊布，含纪念卡与卡组配件。", "cards": ["太阳伊布", "月亮伊布"], "note": "发售日 2026-09-16 来自官网新闻；远端官方代号为 MF（49 种）。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "30th-FB", "name_cn": "30周年 未来风礼盒（FUTURISTIC BOX）", "name_ja": "30th CELEBRATION FUTURISTIC BOX", "type": "收藏包", "date": "2026-09-16", "prec": "day", "cover": "30 周年主题收藏盒", "mech": "30 周年限定收藏礼盒，含补充包兑换券／纪念卡与周边，主打收藏保值。", "cards": ["30周年纪念卡"], "note": "发售日 2026-09-16 来自官网新闻。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "SDS-M", "name_cn": "特殊卡组套装 MEGA（大力鳄／快龙／耿鬼）", "name_ja": "スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー", "type": "预组", "date": "2026-11-13", "prec": "day", "cover": "Mega大力鳄 · Mega快龙 · Mega耿鬼", "mech": "三款 Mega 进化主题即战卡组（Mega 大力鳄、Mega 快龙、Mega 耿鬼），配合 MEGA 世代的入门与补强。", "cards": ["Mega大力鳄", "Mega快龙", "Mega耿鬼"], "note": "发售日 2026-11-13 来自官网新闻。", "verified": true}, {"era": "Mega", "gen": "MEGA世代", "code": "M7?", "name_cn": "波动探求者（ハドウシーカー）", "name_ja": "ハドウシーカー", "type": "扩充包", "date": "2026-11-27", "prec": "day", "cover": "MEGA 世代年内收官弹（封面待核实）", "mech": "2026 年末扩充包，MEGA 世代年内最后一弹；官方自 2026-11 起陆续公开收录卡面。", "cards": ["（逐张卡表请查官方）"], "note": "发售日 2026-11-27 经官网确认；封面宝可梦与代号本轮未取到可靠出处，标待核实。", "verified": false}, {"era": "ex★", "gen": "MEGA世代→ex★", "code": "ex★", "name_cn": "宝可梦 ex★（新世代 · 预告）", "name_ja": "ポケモンex★（イーエックススター）", "type": "预告", "date": "2026-08-31", "prec": "month", "cover": "ex★ 标志公开（雷公等三兽剪影）", "mech": "2026-08-31 官方于 Worlds 闭幕预告公开全新系列标志 ex★，据称将结束 MEGA 世代。媒体转述首批三包《マグマの鼓動／イナズマの衝撃／オーロラの波紋》拟 2027-05-21 同日发售——此为媒体报道，截至 2026-11 官方未正式确认商品名与发售日。", "cards": ["炎帝", "雷公", "水君"], "note": "标志公开日期为官方信息；后续商品名/发售日属媒体转述，请用下方「更新数据」按钮回填官方确认结果。", "verified": false}, {"era": "Mega", "gen": "MEGA世代", "code": "M2", "name_cn": "地狱火 X", "name_ja": "インフェルノX", "type": "扩充包", "cover": "Mega 进化宝可梦 ex", "mech": "MEGA 世代第二弹主系列扩充包，接续 M1L/M1S 继续扩充 Mega 进化宝可梦的对战与收藏阵容。", "note": "代号与卡表 116 种来自远端官方卡表（TCGdex ja）；精确发售日待后端 sync 自动补齐。", "cards": [], "verified": false, "prec": "pending"}, {"era": "Mega", "gen": "MEGA世代", "code": "M2a", "name_cn": "MEGA 梦幻 ex", "name_ja": "MEGAドリームex", "type": "高级包", "date": "2025-11", "prec": "month", "cover": "Mega 快龙 ex 等高罕收藏", "mech": "MEGA 世代的大型收藏向高级包，卡表规模 250 种，集中投放 Mega 进化的高罕工艺卡（含 MUR 级别）。", "note": "代号与 250 种收录已经远端卡表确认；2025-11-28 的精确日期为媒体口径，待官网核实后由后端自动覆盖。", "cards": [], "verified": false}, {"era": "Mega", "gen": "MEGA世代", "code": "MC", "name_cn": "起始卡组 100 战斗收藏", "name_ja": "スタートデッキ100 バトルコレクション", "type": "礼盒", "date": "2025-12", "prec": "month", "cover": "历代人气牌组重制合集", "mech": "对「起始卡组 100」系列的收藏向汇总商品，卡表条目多达 774 种（含历代预组与重印卡的新版本）。", "note": "代号与 774 种收录来自远端官方卡表；精确发售日待后端同步确认。", "cards": [], "verified": false}]};
+const BASE = DATA.sets;
+let view='card', onlyVer=false, openAll=false;
+let S=[];
+
+const LSK='ptcg_extra_v1';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function loadExtra(){try{return JSON.parse(localStorage.getItem(LSK)||'[]')}catch(e){return[]}}
+function saveExtra(a){localStorage.setItem(LSK,JSON.stringify(a))}
+function merged(){
+  const seen={},out=[];
+  BASE.forEach(x=>{const k=x.code||x.name_cn;if(!seen[k]){seen[k]=1;out.push(Object.assign({_src:'base'},x))}});
+  loadExtra().forEach(x=>{const k=x.code||x.name_cn;if(!seen[k]){seen[k]=1;out.push(Object.assign({_src:'local'},x))}});
+  return out;
+}
+
+const ERA_LABEL={'LEGEND':'LEGEND 系列（2010，BW 前奏）','BW':'BW 系列（第五世代）','BW强化':'BW 强化包',
+ 'XY':'XY 系列（第六世代）','XY BREAK':'XY BREAK 系列','SM':'太阳·月亮 系列（第七世代）',
+ '剑盾':'剑&盾 系列（第八世代）','SV':'朱&紫 系列（第九世代）','Mega':'MEGA 世代（2025 起）','ex★':'ex★ 新世代（预告）'};
+const ERA_COLOR={'LEGEND':'#9c7bd6','BW':'#4fa3e3','BW强化':'#4fa3e3','XY':'#e8b64c',
+ 'XY BREAK':'#f08a3c','SM':'#58c6a8','剑盾':'#d8322f','SV':'#e05c8a','Mega':'#ffd34d','ex★':'#7fd6ff'};
+
+function yearOf(d){const m=/^(\d{4})/.exec(d||'');return m?m[1]:'';}
+function precLabel(p){return p==='day'?'日期已核实':(p==='month'?'仅到年份/月份':'待核实');}
+
+function pass(x){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const e=document.getElementById('era').value,y=document.getElementById('year').value,t=document.getElementById('type').value;
+  if(e!=='all'&&x.era!==e)return false;
+  if(y!=='all'&&!(x.date||'').startsWith(y))return false;
+  if(t!=='all'&&x.type!==t)return false;
+  if(onlyVer&&x.prec!=='day')return false;
+  if(!q)return true;
+  const hay=[x.code,x.name_cn,x.name_ja,x.mech,x.cover,x.note,x.era,ERA_LABEL[x.era],(x.cards||[]).join(' ')].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+function detailHtml(x){
+  return '<div class="detail">'
+   +'<div class="dt">封面 / 主打</div><div class="cov">'+(esc(x.cover)||'—')+'</div>'
+   +'<div class="dt">机制变更与看点</div><div class="mech">'+(esc(x.mech)||'—')+'</div>'
+   +((x.cards&&x.cards.length)?'<div class="dt">招牌卡（摘录）</div><div class="cards">'+x.cards.map(c=>'<span class="cchip">'+esc(c)+'</span>').join('')+'</div>':'')
+   +(x.note?'<div class="note">'+esc(x.note)+'</div>':'')
+   +'</div>';
+}
+function badge(x){
+  let h='<span class="b t">'+esc(x.type)+'</span>';
+  h+='<span class="b">'+esc(ERA_LABEL[x.era]||x.era)+'</span>';
+  h+='<span class="b '+(x.prec==='day'?'v':(x.prec==='month'?'p':'t'))+'">'+precLabel(x.prec)+'</span>';
+  if(x._src==='local')h+='<span class="b new">本地新增</span>';
+  return h;
+}
+function cardHtml(x){
+  const c=ERA_COLOR[x.era]||'#6f88a6';
+  return '<div class="card'+(x.prec==='pending'?' un':'')+(openAll?' open':'')+'" style="border-left-color:'+c+'">'
+   +'<div class="chead"><div class="nm">'+esc(x.name_cn)+'</div><span class="code">'+esc(x.code)+'</span></div>'
+   +(x.name_ja?'<div class="ja">'+esc(x.name_ja)+'</div>':'')
+   +'<div class="date">发售：'+(esc(x.date)||'未收录')+'　<span class="b">'+esc(x.era)+'</span></div>'
+   +'<div class="badges">'+badge(x)+'</div>'+detailHtml(x)+'</div>';
+}
+function tlHtml(x){
+  const c=ERA_COLOR[x.era]||'#6f88a6';
+  return '<div class="tlrow'+(x.prec==='pending'?' un':'')+(openAll?' open':'')+'" style="border-left:3px solid '+c+'">'
+   +'<div class="tltop"><span class="d">'+(esc(x.date)||'—')+'</span><b>'+esc(x.name_cn)+'</b>'
+   +'<span class="code">'+esc(x.code)+'</span><span class="c">'+esc(x.type)+' · '+esc(x.era)+'</span></div>'
+   +(x.cover?'<div class="tlmech">'+esc(x.cover)+'</div>':'')+detailHtml(x)+'</div>';
+}
+function tableHtml(list){
+  let h='<div class="tblwrap"><table><thead><tr><th>发售日</th><th>代号</th><th>中文弹名</th><th>日文名</th><th>类型</th><th>世代</th><th>招牌卡（摘录）</th><th>核实</th><th>来源</th></tr></thead><tbody>';
+  list.forEach(x=>{
+    h+='<tr><td class="dt">'+(esc(x.date)||'—')+'</td><td class="code">'+esc(x.code)+'</td>'
+     +'<td class="nmcn">'+esc(x.name_cn)+'</td><td>'+esc(x.name_ja||'—')+'</td>'
+     +'<td>'+esc(x.type)+'</td><td>'+esc(x.era)+'</td><td class="cardc">'+esc((x.cards||[]).join('、')||'—')+'</td>'
+     +'<td class="'+(x.prec==='day'?'vmark':(x.prec==='pending'?'umark':''))+'">'+(x.prec==='day'?'日期核实':(x.prec==='month'?'仅年份':'待核'))+'</td>'
+     +'<td>'+(x._src==='local'?'<span class="b new">本地</span>':'内置')+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+function render(){
+  const list=S.filter(pass);
+  document.getElementById('count').innerHTML='共 <b>'+list.length+'</b> / '+S.length+' 条';
+  const m=document.getElementById('main');
+  if(!list.length){m.innerHTML='<div class="empty">没有匹配的弹。请放宽筛选条件，或尝试搜索代号（如 M5、30th）。</div>';return;}
+  if(view==='table'){m.innerHTML=tableHtml(list);return;}
+  if(view==='timeline'){m.innerHTML='<div class="tl">'+list.map(tlHtml).join('')+'</div>';return;}
+  let h='',last='';
+  list.forEach(x=>{
+    if(x.era!==last){last=x.era;const n=list.filter(z=>z.era===x.era).length;
+      h+='<div class="erahead"><h2>'+esc(ERA_LABEL[x.era]||x.era)+'</h2><span class="line"></span><em>'+n+' 条</em></div>';}
+    h+=cardHtml(x);
+  });
+  m.innerHTML=h;
+  m.querySelectorAll('.card,.tlrow').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('open')));
+}
+function initSelects(){
+  const se=document.getElementById('era');se.innerHTML='<option value="all">全部世代</option>';
+  [...new Set(S.map(x=>x.era))].forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=(ERA_LABEL[e]||e);se.appendChild(o);});
+  const sy=document.getElementById('year');sy.innerHTML='<option value="all">全部年份</option>';
+  [...new Set(S.map(x=>yearOf(x.date)).filter(Boolean))].sort().forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y+' 年';sy.appendChild(o);});
+  const st=document.getElementById('type');st.innerHTML='<option value="all">全部商品类型</option>';
+  [...new Set(S.map(x=>x.type).filter(Boolean))].forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;st.appendChild(o);});
+}
+function stats(){
+  const days=S.filter(x=>x.prec==='day').length;
+  const eras=[...new Set(S.map(x=>x.era))].length;
+  const cards=[...new Set(S.flatMap(x=>x.cards||[]))].length;
+  const yrs=[...new Set(S.map(x=>yearOf(x.date)).filter(Boolean))];
+  const span=yrs.length?(Math.max(...yrs.map(Number))-Math.min(...yrs.map(Number))+1):0;
+  document.getElementById('stats').innerHTML=
+    '<div class="stat"><b>'+S.length+'</b><i>收录条目（弹/包）</i></div>'
+   +'<div class="stat"><b>'+eras+'</b><i>世代 / 商品线</i></div>'
+   +'<div class="stat"><b>'+days+'</b><i>日期已核实到日</i></div>'
+   +'<div class="stat"><b>'+cards+'</b><i>招牌卡词条</i></div>'
+   +'<div class="stat"><b>'+span+'</b><i>覆盖年数</i></div>'
+   +'<div class="stat"><b>'+loadExtra().length+'</b><i>本地新增</i></div>';
+}
+function refresh(){S=merged();initSelects();stats();render();updateLocalCount();}
+
+/* ===== 更新面板逻辑 ===== */
+const overlay=document.getElementById('overlay');
+function openPanel(){overlay.classList.add('show');updateLocalCount();showMsg('');}
+function closePanel(){overlay.classList.remove('show');}
+function showMsg(t,ok){const m=document.getElementById('msg');m.className='msg'+(t?(' '+(ok?'ok':'err')):'');m.textContent=t;}
+function updateLocalCount(){const n=loadExtra().length;document.getElementById('localCount').textContent='本地新增 '+n+' 条';}
+
+document.querySelectorAll('.tab').forEach(tb=>tb.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(z=>z.classList.remove('on'));tb.classList.add('on');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pane-'+tb.dataset.tab).classList.add('on');}));
+
+function normSet(x){return{era:x.era||'Mega',gen:x.gen||'',code:String(x.code||'').trim(),name_cn:String(x.name_cn||x.name||'').trim(),name_ja:x.name_ja||'',type:x.type||'扩充包',date:x.date||'',prec:x.prec||(x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)?'day':'month'),cover:x.cover||'',mech:x.mech||'',cards:Array.isArray(x.cards)?x.cards:String(x.cards||'').split(/[、,，]/).map(s=>s.trim()).filter(Boolean),note:x.note||'',verified:!!x.verified,_src:'local'};}
+
+function addSets(list){
+  const extra=loadExtra();let added=0,upd=0;
+  list.forEach(n=>{
+    if(!n.code||!n.name_cn)return;
+    const idx=extra.findIndex(e=>(e.code||e.name_cn)===(n.code||n.name_cn));
+    if(idx>=0){extra[idx]=n;upd++;}else{extra.push(n);added++;}
+  });
+  saveExtra(extra);refresh();
+  return '新增 '+added+' 条'+(upd?('，更新 '+upd+' 条'):'');
+}
+document.getElementById('submitAdd').addEventListener('click',()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  const obj={era:v('f_era'),gen:v('f_gen'),code:v('f_code'),name_cn:v('f_name_cn'),name_ja:v('f_name_ja'),type:v('f_type')||'扩充包',date:v('f_date'),prec:document.getElementById('f_prec').value,cover:v('f_cover'),mech:v('f_mech'),cards:v('f_cards'),note:v('f_note'),verified:document.getElementById('f_verified').checked};
+  if(!obj.code||!obj.name_cn){showMsg('代号与中文弹名为必填。',false);return;}
+  const n=normSet(obj);
+  if(BASE.some(b=>b.code===n.code)){showMsg('代号 '+n.code+' 已存在于内置数据，无需新增（可用同代号覆盖本地条目）。',false);}
+  showMsg('已'+addSets([n])+'。',true);
+  ['f_code','f_name_cn','f_name_ja','f_type','f_date','f_cover','f_mech','f_cards','f_note','f_gen','f_era'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f_verified').checked=false;
+});
+document.getElementById('submitJson').addEventListener('click',()=>{
+  const t=document.getElementById('j_text').value.trim();
+  if(!t){showMsg('请粘贴 JSON。',false);return;}
+  try{let o=JSON.parse(t);let arr=Array.isArray(o)?o:(o.sets||[]);
+    if(!arr.length){showMsg('未解析到条目。',false);return;}
+    showMsg('已'+addSets(arr.map(normSet))+'。',true);document.getElementById('j_text').value='';}
+  catch(e){showMsg('JSON 解析失败：'+e.message,false);}
+});
+document.getElementById('submitUrl').addEventListener('click',()=>{
+  const u=document.getElementById('u_text').value.trim();
+  if(!u){showMsg('请输入 URL。',false);return;}
+  showMsg('正在拉取…',true);
+  fetch(u).then(r=>{if(!r.ok)throw 'HTTP '+r.status;return r.json()})
+   .then(o=>{let arr=Array.isArray(o)?o:(o.sets||[]);showMsg('已'+addSets(arr.map(normSet))+'。',true);})
+   .catch(e=>showMsg('拉取失败：'+e+'（多为跨域限制，请改用「批量导入 JSON」粘贴）',false));
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const out=S.map(x=>{const c=Object.assign({},x);delete c._src;return c;});
+  const blob=new Blob([JSON.stringify({meta:{title:'PTCG 日版系列图鉴',total:out.length,exported:new Date().toISOString().slice(0,10)},sets:out},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ptcg_日版图鉴数据.json';a.click();URL.revokeObjectURL(a.href);
+  showMsg('已导出 '+out.length+' 条数据。',true);
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+  if(!loadExtra().length){showMsg('本地没有新增数据。',false);return;}
+  localStorage.removeItem(LSK);refresh();showMsg('已清空全部本地新增，回到内置数据。',true);
+});
+
+document.getElementById('openUpdate').addEventListener('click',openPanel);
+document.getElementById('closeUpdate').addEventListener('click',closePanel);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closePanel();});
+
+refresh();
+['q'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+['era','year','type'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-v]').forEach(z=>z.classList.remove('on'));
+  b.classList.add('on');view=b.dataset.v;render();}));
+document.getElementById('openAll').addEventListener('click',e=>{
+  openAll=!openAll;e.target.classList.toggle('on',openAll);
+  e.target.textContent=openAll?'全部收起':'全部展开';render();});
+document.getElementById('onlyVerified').addEventListener('click',e=>{
+  onlyVer=!onlyVer;e.target.classList.toggle('on',onlyVer);render();});
+
+/* ================= v3：后端自动同步 + 逐弹全卡表（含卡图） ================= */
+const CFK='ptcg_backend_cfg_v1', RIK='ptcg_remote_index_v1', CK='ptcg_cards_v1:';
+const TCD={"LB/LS/LD":["L1a","L1b","L2","L3"],"BW1":["BW1a","BW1b"],"BW2":["BW2"],"BW3+":["BW4"],"BW4":["BW5a","BW5b"],"BW5":["BW6a","BW6b"],"BW6":["BW7"],"BW7":["BW8a"],"BW8":["BW9"],"BW-EX":["SC","EBB"],"BW-SP":["DS"],"XY1":["XY1a","XY1b"],"XY2":["XY2"],"XY3":["XY3"],"XY4":["XY4"],"XY5":["XY5a","XY5b"],"XY5.5":["CP1"],"XY6":["XY6"],"XY-SP":["XY8a","XY8b"],"XY-CP":["CP4"],"XY-20th":["CP6"],"XY9":["XY10"],"XY10":["XY11a","XY11b"],"XY7":["XY7"],"XY8":["XY9"],"SM1":["SM1S","SM1M"],"SM2":["SM2L","SM2K"],"SM3":["SM3H","SM3N"],"SM4":["SM4S","SM4A"],"SM5":["SM5S","SM5M"],"SM-ADV":["SM12a","SM8b"],"SM5+":["SM5+"],"SM6":["SM6"],"SM7":["SM8"],"SM8":["SM11"],"SM9":["SM9"],"S2":["S2"],"S2a":["S2a"],"S3":["S3"],"S3R":["S3a"],"S1":["S1W","S1H"],"S1a":["S1a"],"S4":["S4"],"S4A":["S4a"],"S5":["S5I","S5R"],"S5R":["S5R"],"S7":["S7D","S7R"],"S6":["S6H","S6K"],"S6a":["S6a"],"P25":["S8a"],"S-ADV":["S8b","S12a"],"S8a":["S9a"],"S9":["S10D","S10P"],"S9a":["S10a"],"S9b":["S10b"],"S10":["S11"],"S10a":["S11a"],"S11":["S12a"],"S8":["S9"],"SV1S / SV1V":["SV1S","SV1V"],"SV1A":["SV1a"],"SV2D / SV2P":["SV2D","SV2P"],"SV2A":["SV2a"],"SV3":["SV3"],"SV3A":["SV3a"],"SV4K / SV4M":["SV4K","SV4M"],"SV4A":["SV4a"],"SV5K / SV5M":["SV5K","SV5M"],"SV5A":["SV5a"],"SV6":["SV6"],"SV6A":["SV6a"],"SV7":["SV7"],"SV7A":["SV7a"],"SV8":["SV8"],"SV8A":["SV8a"],"SV9":["SV9"],"SV9A":["SV9a"],"SV11a / SV11b":["SV11W","SV11B"],"SV10":["SV10"],"M1L / M1S":["M1L","M1S"],"M3":["M3"],"M4":["M4"],"M5":["M5"],"M6":["M6"],"30th":["M6a"],"30th-PD":["MF"],"M2":["M2"],"M2a":["M2a"],"MC":["MC"]};
+const ERA_FIX={'基础&扩张':'LEGEND','neo':'LEGEND','EX':'LEGEND','ADV':'LEGEND','PCG':'LEGEND','其他':'Mega'};
+let REMOTE=null, CARDMEM={}, BUSY=false;
+
+function cfgGet(){try{return JSON.parse(localStorage.getItem(CFK)||'{}')}catch(e){return{}}}
+function cfgSet(o){localStorage.setItem(CFK,Object.assign(cfgGet(),o))}
+function burl(){return (cfgGet().url||'').replace(/\/+$/,'')}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._i);toast._i=setTimeout(()=>e.classList.remove('show'),3800)}
+function fetchJson(u,ms){
+  return Promise.race([fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 'HTTP '+r.status;return r.json()}),
+    new Promise((_,j)=>setTimeout(()=>j('请求超时'),ms||20000))]);
+}
+function setBStat(t,ok){const e=document.getElementById('b_stat');if(!e)return;e.className='msg'+(t?(' '+(ok?'ok':'err')):'');e.textContent=t}
+
+/* ---------- 远端索引 -> 图鉴条目 ---------- */
+function toks(s){return String(s||'').toUpperCase().replace(/[／/、,，]/g,' ').split(/[^0-9A-Z\u3040-\u30FF\u4E00-\u9FFF]+/).filter(t=>t.length>1)}
+function remoteById(){const m={};(REMOTE&&REMOTE.sets||[]).forEach(r=>{m[String(r.id).toUpperCase()]=r});return m}
+function ridOf(id){const r=remoteById()[String(id).toUpperCase()];return r?r.id:id}
+function hasRemote(id){return !!remoteById()[String(id).toUpperCase()]}
+function applyRemote(){
+  if(!REMOTE||!REMOTE.sets||!REMOTE.sets.length)return;
+  const byId=remoteById(), used={}, taken={};
+  S.forEach(x=>{
+    let hit=[];
+    (TCD[x.code]||[]).forEach(id=>{const u=String(id).toUpperCase();if(byId[u]&&!used[u])hit.push(byId[u].id)});
+    if(!hit.length){                                   // 用日文名分词反查
+      const parts=String(x.name_ja||'').split(/[／/、,，]/).map(s=>s.trim()).filter(s=>s.length>1);
+      REMOTE.sets.forEach(r=>{if(parts.some(p=>r.name_ja&&p&&(r.name_ja===p||r.name_ja.includes(p))))hit.push(r.id)});
+    }
+    if(!hit.length){const t=toks(x.code);hit=REMOTE.sets.filter(r=>t.includes(String(r.id).toUpperCase())).map(r=>r.id)}
+    hit=hit.filter(id=>!used[String(id).toUpperCase()]);
+    if(!hit.length){x.rids=(TCD[x.code]||[]).slice();return}
+    hit.forEach(id=>used[String(id).toUpperCase()]=1);
+    x.rids=hit;
+    const r0=byId[String(hit[0]).toUpperCase()], tot=hit.reduce((a,id)=>a+(Number((byId[String(id).toUpperCase()]||{}).total)||0),0);
+    x.total_remote=tot||null;
+    if(!x.date && r0.date){x.date=r0.date;x.prec=/^\d{4}-\d{2}-\d{2}$/.test(r0.date)?'day':'month';x.dateFrom='远端卡表'}
+    if(!x.name_ja && r0.name_ja)x.name_ja=r0.name_ja;
+    x.synced=r0.synced_at||'';
+  });
+  const cfg=cfgGet();
+  const usedNames={};
+  Object.keys(used).forEach(k=>{const r=byId[k]; if(r&&r.name_ja)usedNames[r.name_ja]=1});
+  REMOTE.sets.forEach(r=>{
+    if(used[r.id])return; const id=String(r.id).toUpperCase();
+    const y=yearOf(r.date);
+    if(!cfg.all && (!y || (+y<2010)))return;
+    // 默认过滤掉联动/纪念/促销等噪音条目与同名重复弹（勾选「显示全部远端弹」可见）
+    if(!cfg.all && (/^(CS|WCS|SMP|PCG|web|P[0-9])/.test(id)||/-P$/.test(id)))return;
+    if(!cfg.all && r.name_ja && usedNames[r.name_ja])return;
+    const era=ERA_FIX[r.era]||r.era||'Mega';
+    if(taken[era+id])return; taken[era+id]=1;
+    S.push({era:era, gen:r.serie||'', code:r.code||id, name_cn:r.name_ja||id, name_ja:r.name_ja||'',
+      type:/^S?V?[0-9]+[ab]?$/.test(id)?'扩充包':(id.indexOf('a')>0?'强化包':'扩充包'),
+      date:r.date||'', prec:r.date?'day':'pending', cover:'', mech:'条目由后端卡表自动同步生成（远端代号 '+id+'）。',
+      cards:[], note:'来源：'+(r.source||'远端卡表')+(r.synced_at?('，同步于 '+String(r.synced_at).slice(0,10)):''),
+      verified:!!r.date, _src:'remote', rids:[id], total_remote:r.total||null, synced:r.synced_at||''});
+  });
+}
+
+/* ---------- 同步 ---------- */
+function paintState(){
+  const el=document.getElementById('syncState'); if(!el)return;
+  const c=cfgGet(), u=burl();
+  if(!u){el.innerHTML='未配置后端地址';return}
+  const n=REMOTE?REMOTE.sets.length:0, cards=REMOTE?REMOTE.sets.reduce((a,r)=>a+(Number(r.total)||0),0):0;
+  const last=c.lastSync?new Date(c.lastSync).toLocaleString('zh-CN',{hour12:false}):'—';
+  el.innerHTML='后端已连 · <b>'+n+'</b> 弹 / <b>'+cards+'</b> 张卡 · 上次同步 '+last;
+}
+function ingest(doc,src){
+  if(!doc||!Array.isArray(doc.sets))throw 'index.json 格式不对（缺少 sets 数组）';
+  doc.sets=doc.sets.map(r=>Object.assign({},r,{id:String(r.id||'').toUpperCase()}));
+  REMOTE=doc;
+  try{localStorage.setItem(RIK,JSON.stringify(doc))}catch(e){toast('远端索引过大，本次未写入本地缓存（仍可正常显示）')}
+  cfgSet({lastSync:Date.now()});
+  refresh(); paintState();
+  return '解析到 '+doc.sets.length+' 个弹，合计 '+doc.sets.reduce((a,r)=>a+(Number(r.total)||0),0)+' 张卡';
+}
+function syncRemote(manual){
+  const u=burl();
+  if(!u){if(manual){setBStat('请先填写后端数据地址（DATA_BASE_URL）。',false);openPanel()}return}
+  if(BUSY)return; BUSY=true;
+  if(manual)setBStat('正在拉取 '+u+'/index.json …',true);
+  fetchJson(u+'/index.json?t='+Date.now()).then(doc=>{
+    const msg=ingest(doc,'url');
+    if(manual)setBStat('同步成功：'+msg,true); else toast('⟳ 后端同步完成：'+msg);
+  }).catch(e=>{
+    if(manual)setBStat('同步失败：'+e+'。多为跨域或地址写错：检查是否指向含 index.json 的目录；file:// 打开时建议改用「批量导入 JSON」或按 README 用 nginx 托管。',false);
+    else toast('后端同步失败：'+e);
+  }).finally(()=>{BUSY=false});
+}
+function boot(){
+  const c=cfgGet();
+  if(c.url)document.getElementById('b_url').value=c.url;
+  if(c.ttl)document.getElementById('b_ttl').value=String(c.ttl);
+  document.getElementById('b_img').checked=!!c.prefImg;
+  document.getElementById('b_all').checked=!!c.all;
+  try{const cch=JSON.parse(localStorage.getItem(RIK)||'null'); if(cch)REMOTE=cch}catch(e){}
+  paintState();
+  if(REMOTE){applyRemote();render()}
+  if(c.url){
+    const age=Date.now()-(c.lastSync||0);
+    if(age > (+c.ttl||24)*3600000) syncRemote(false);
+  }
+  refresh();          // 包装后的 detailHtml/badge 生效后重绘一次，保证「全卡表」按钮首屏可见
+}
+
+/* ---------- 逐弹卡表 ---------- */
+function cardsBlock(x){
+  if(!(x.rids&&x.rids.length))x.rids=(TCD[x.code]||[]).slice();
+  const rid=(x.rids||[])[0];
+  const box='cg_'+String(x.code||'').replace(/[^0-9A-Za-z\u3040-\u30FF\u4E00-\u9FFF]+/g,'_');
+  const btns=(x.rids||[]).map(id=>'<button class="btn cbtn" data-rid="'+id+'" data-tgt="'+box+'">▸ '+id+' 全卡表</button>').join('');
+  let tip='';
+  if(!rid){tip='<span class="cnote">该弹暂无远端卡表（未入库或代号待定）：后端 sync 一次即可自动补齐。</span>'}
+  else if(x.total_remote){tip='<span class="cnote">远端卡表收录 <b>'+x.total_remote+'</b> 种'+(x.dateFrom?'（日期取自远端）':'')+'</span>'}
+  return '<div class="cbar">'+btns+tip+'</div><div class="cgrid hide" id="'+box+'"></div>';
+}
+const _detailHtml=detailHtml;
+detailHtml=function(x){return _detailHtml(x)+cardsBlock(x)};
+const _badge=badge;
+badge=function(x){let h=_badge(x);
+  if(x._src==='remote')h+='<span class="b rmt">后端新增</span>';
+  if(x.total_remote)h+='<span class="b tot">'+x.total_remote+' 种</span>';
+  return h};
+const _render=render;
+render=function(){applyRemote();_render()};
+
+function cachePut(rid,arr){CARDMEM[rid]=arr; if(arr.length<=420){try{localStorage.setItem(CK+rid,JSON.stringify(arr))}catch(e){}}}
+function cacheGet(rid){if(CARDMEM[rid])return CARDMEM[rid];
+  try{const s=localStorage.getItem(CK+rid); if(s){CARDMEM[rid]=JSON.parse(s);return CARDMEM[rid]}}catch(e){} return null}
+function cands(c){
+  const base=[c.image_medium,c.image_small,c.image_large,c.image_main].filter(Boolean);
+  const out=[];base.concat(base.map(u=>u.replace(/\.png$/i,'.webp'))).forEach(u=>{if(out.indexOf(u)<0)out.push(u)});
+  return out;
+}
+function imgSwap(el){
+  let i=(+el.dataset.k||0)+1, list=(el.dataset.list||'').split('|');
+  if(i<list.length){el.dataset.k=i;el.src=list[i];return}
+  el.outerHTML='<div class="noimg">图源缺失</div>';
+}
+function imgOf(c){
+  const cfg=cfgGet(), u=burl();
+  if(cfg.prefImg && c.image_local && u) return u+'/'+c.image_local;
+  return c.image_medium||c.image_small||c.image_large||c.image_main||'';
+}
+function gridHtml(rid,arr,total){
+  return arr.map((c,i)=>{
+    const cs=cands(c), im=cs[0]||'', num=(c.localId||String(i+1).padStart(3,'0'))+(total?'/'+total:'');
+    CARDMEM['@'+rid+'#'+i]=c;
+    return '<div class="cfig" data-rid="'+rid+'" data-i="'+i+'">'
+      +(im?'<img loading="lazy" src="'+esc(im)+'" data-k="0" data-list="'+esc(cs.join('|'))+'" alt="" onerror="imgSwap(this)">':'<div class="noimg">图源缺失</div>')
+      +'<div class="cn">'+esc(c.name||c.id||'')+'</div>'
+      +'<div class="cm"><span>'+esc(num)+'</span><span>'+esc(c.rarity||'')+'</span></div></div>';
+  }).join('');
+}
+function minimalFromSet(d,rid){
+  const root='https://images.tcgdex.net/db/ja/'+rid;
+  return (d.cards||[]).map(c=>{
+    const cid=c.id||(rid+'-'+String(c.localId).padStart(3,'0'));
+    return {id:cid, localId:c.localId, name:c.name, rarity:'', hp:null, types:[], attacks:[], abilities:[], variants:[],
+      image_small:root+'/'+cid+'/small.png', image_medium:root+'/'+cid+'/medium.png', image_large:root+'/'+cid+'/large.png'};
+  });
+}
+function loadCards(rid){
+  const hit=cacheGet(rid); if(hit)return Promise.resolve(hit);
+  const u=burl();
+  const viaBackend=u?fetchJson(u+'/cards/'+encodeURIComponent(rid)+'.json').then(d=>{
+      const arr=d.cards||[]; cachePut(rid,arr); return arr}):Promise.reject('未配置后端');
+  return viaBackend.catch(()=>{
+    toast('后端无该弹卡表，改用远端接口直连（只含卡名与卡图）');
+    return fetchJson('https://api.tcgdex.net/v2/ja/sets/'+encodeURIComponent(rid)).then(d=>{
+      const arr=minimalFromSet(d,rid); cachePut(rid,arr); return arr;
+    });
+  });
+}
+function toggleCards(btn){
+  const box=document.getElementById(btn.dataset.tgt), rid=btn.dataset.rid;
+  if(!box)return;
+  if(!box.classList.contains('hide')&&box.dataset.done){box.classList.add('hide');return}
+  if(box.dataset.done){box.classList.remove('hide');return}
+  box.classList.remove('hide'); box.innerHTML='<div class="cnote">正在拉取 '+rid+' 的卡表…</div>';
+  loadCards(rid).then(arr=>{
+    if(!arr.length){box.innerHTML='<div class="cnote">'+rid+' 卡表为空（远端尚未收录，等后端下一次 sync）</div>';box.dataset.done=1;return}
+    box.innerHTML=gridHtml(rid,arr,arr.length); box.dataset.done=1;
+  }).catch(e=>{box.innerHTML='<div class="cnote">卡表拉取失败：'+esc(e)+'。请确认后端已生成 data/cards/'+rid+'.json，或允许直连远端接口。</div>'});
+}
+function openLb(rid,i){
+  const c=CARDMEM['@'+rid+'#'+i]; if(!c)return;
+  const cs=cands(c), big=cs[cs.length-1]||cs[0]||'';
+  const atk=(c.attacks||[]).map(a=>'<div class="atk"><i>'+esc(a.name||'招式')+'</i>　'+esc((a.cost||[]).join('+'))+
+     (a.damage?('　'+esc(String(a.damage))+' 伤害'):'')+'<br>'+esc(a.effect||'')+'</div>').join('');
+  const ab=(c.abilities||[]).map(a=>'<div class="atk"><i>特性：'+esc(a.name||'')+'</i><br>'+esc(a.effect||'')+'</div>').join('');
+  const vs=(c.variants||[]).map(v=>'<img loading="lazy" src="'+esc(v.image)+'" title="'+esc(v.type)+'">').join('');
+  document.getElementById('lb').innerHTML='<div class="box"><div>'
+    +'<img class="big" src="'+esc(big)+'" data-k="'+(cs.indexOf(big))+'" data-list="'+esc(cs.join('|'))+'" onerror="imgSwap(this)">'
+    +(vs?'<div class="vrow">'+vs+'</div>':'')+'</div><div>'
+    +'<h4>'+esc(c.name||c.id)+'</h4><div class="kv">'
+    +'<b>编号</b> '+(c.localId||'—')+'　<b>稀有度</b> '+(esc(c.rarity)||'—')+'<br>'
+    +'<b>分类</b> '+(esc(c.category)||'—')+(c.hp?('　<b>HP</b> '+c.hp):'')+'<br>'
+    +'<b>属性</b> '+((c.types||[]).map(esc).join(' / ')||'—')+(c.stage?('　<b>阶段</b> '+esc(c.stage)):'')+(c.evolve_from?(' ← '+esc(c.evolve_from)):'')+'<br>'
+    +(c.illustrator?('<b>插画师</b> '+esc(c.illustrator)+'<br>'):'')
+    +(c.regulation_mark?('<b>规制标记</b> '+esc(c.regulation_mark)+'<br>'):'')
+    +(c.pricing&&Object.keys(c.pricing).length?('<b>行情均价</b> '+Object.keys(c.pricing).map(k=>k+' '+(c.pricing[k]??'—')).join(' / ')+'<br>'):'')
+    +'<b>弹代号</b> '+esc(rid)+'　<b>数据</b> 后端卡表 / TCGdex ja'
+    +'</div>'+ab+atk+'</div></div>';
+  document.getElementById('lb').classList.add('show');
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.cbtn'); if(b){toggleCards(b);return}
+  const f=e.target.closest('.cfig'); if(f){openLb(f.dataset.rid,f.dataset.i);return}
+  const lb=e.target.closest('#lb'); if(lb&&(e.target.id==='lb'||e.target.classList.contains('big')))lb.classList.remove('show');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('show')});
+document.getElementById('syncBtn').addEventListener('click',()=>{ if(!burl()){openPanel();setBStat('还没有填写后端地址：填好点「保存配置」，再点「⟳ 立即同步」。',false)} else syncRemote(true) });
+document.getElementById('b_save').addEventListener('click',()=>{
+  const u=document.getElementById('b_url').value.trim().replace(/\/+$/,'');
+  if(!/^https?:\/\//i.test(u)&&!/^\.{1,2}\//.test(u)){setBStat('地址需要是 http(s):// 开头的完整路径（指向存放 index.json 的目录）。',false);return}
+  cfgSet({url:u,ttl:+document.getElementById('b_ttl').value||24,prefImg:document.getElementById('b_img').checked,all:document.getElementById('b_all').checked});
+  setBStat('配置已保存到本浏览器。',true); paintState(); toast('已保存后端地址');
+});
+document.getElementById('b_now').addEventListener('click',()=>syncRemote(true));
+document.getElementById('b_img').addEventListener('change',e=>cfgSet({prefImg:e.target.checked}));
+document.getElementById('b_all').addEventListener('change',e=>{cfgSet({all:e.target.checked});refresh()});
+document.getElementById('b_clear').addEventListener('click',()=>{
+  Object.keys(localStorage).filter(k=>k.indexOf(CK)===0||k===RIK).forEach(k=>localStorage.removeItem(k));
+  REMOTE=null;CARDMEM={};cfgSet({lastSync:0});refresh();paintState();setBStat('已清除远端索引与卡表缓存。',true);
+});
+/* 面板里粘贴 index.json 也能直接喂给同步逻辑 */
+const _submitJson=document.getElementById('submitJson');
+_submitJson.addEventListener('click',()=>{
+  const t=document.getElementById('j_text').value.trim(); if(!t)return;
+  try{const o=JSON.parse(t); if(o&&Array.isArray(o.sets)&&o.meta&&o.meta.schema){ingest(o,'paste');setBStat('已按后端 index.json 格式载入 '+o.sets.length+' 弹。',true)}}catch(e){}
+});
+boot();
+/* ============================================================================ */
+
+</script>
+</body>
+</html>

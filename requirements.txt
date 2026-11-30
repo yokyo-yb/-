@@ -1,0 +1,5 @@
+requests>=2.31
+PyYAML>=6.0
+beautifulsoup4>=4.12
+# 官网卡表页是 SPA，需要渲染时再装：
+# playwright>=1.44   （装完执行 playwright install chromium）

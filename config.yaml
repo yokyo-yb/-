@@ -1,0 +1,86 @@
+# PTCG 日版图鉴 · 后端抓取配置
+# 改了这里的值，scraper.py 会直接生效（需要 pip install pyyaml）
+
+output_dir: ./data          # 产物目录（index.json / cards/ / images/ / state.json）
+lang: ja                    # 日文卡表
+delay_ms: 350               # 每个请求之间的最小间隔，别调太小
+timeout: 25
+retries: 3
+ssl_verify: true       # 走代理出现 self-signed certificate 报错时改成 false（等价 --insecure）
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+
+sources:
+  primary: tcgdex           # 默认源：开放 JSON 接口，日文名/稀有度/HP/招式/卡图齐全
+  fallback: official        # 主源不可用时切官网源（需先在下面 official 里校准）
+
+tcgdex:
+  api: https://api.tcgdex.net/v2
+  images: https://images.tcgdex.net/db
+  sizes: [small, medium, large]
+
+# ----------------------------------------------------------------------
+# 官方源（零延迟官方级）。官网是 SPA，首次必须校准：
+#   python3 scraper.py probe --code M6a --render
+# 把探测输出里出现的真实数据接口填到 official.api，或把卡片容器 class 填到 selectors。
+# ----------------------------------------------------------------------
+official:
+  enabled: false
+  render: true                      # true=用 Playwright 渲染后再解析（SPA 必须）
+  api: ""                           # probe 探到的 JSON 接口（有它就最稳）
+  index_page: https://portal.pokemon-card.com/cardlists/
+  set_page: https://portal.pokemon-card.com/cardlists/detail/{code}
+  base_url: https://portal.pokemon-card.com
+  selectors:
+    card_item: ""                   # 例：li.cardList_item
+    card_image: ""                  # 例：img
+    card_name: ""
+    card_number: ""
+    card_rarity: ""
+
+# 卡图镜像：打开后把卡图下载到自己的 images/ 目录，网页不再依赖外链（防盗链/失效都不用管）
+mirror_images:
+  enabled: false
+  size: large
+  dir: images
+  max_per_set: 0                    # 0 = 不限；调试可设 10
+
+# TCGdex serie 文本 -> 图鉴世代分组
+era_map:
+  - ["MEGA", "Mega"]
+  - ["メガ", "Mega"]
+  - ["LEGEND", "LEGEND"]
+  - ["BW", "BW"]
+  - ["XY", "XY"]
+  - ["SUN&MOON", "SM"]
+  - ["ソードシールド", "剑盾"]
+  - ["スカーレットバイオレット", "SV"]
+
+# 列表接口不返回 serie 时，用代号前缀兜底
+era_prefix:
+  - ["^PMCG", "基础&扩张"]
+  - ["^neo", "neo"]
+  - ["^E[0-9]", "EX"]
+  - ["^ADV", "ADV"]
+  - ["^PCG", "PCG"]
+  - ["^L[0-9]", "LEGEND"]
+  - ["^BW", "BW"]
+  - ["^XY", "XY"]
+  - ["^SM", "SM"]
+  - ["^S[0-9]", "剑盾"]
+  - ["^SV", "SV"]
+  - ["^M[0-9]", "Mega"]
+
+# 远端代号 -> 图鉴条目代号（同一商品线多版本合并展示）
+code_alias:
+  SV11W: "SV11a / SV11b"
+  SV11B: "SV11a / SV11b"
+  M1L: "M1L / M1S"
+  M1S: "M1L / M1S"
+  BW1a: BW1
+  BW1b: BW1
+  XY1a: XY1
+  XY1b: XY1
+  S1W: S1
+  S1H: S1
+  SV1S: "SV1S / SV1V"
+  SV1V: "SV1S / SV1V"
